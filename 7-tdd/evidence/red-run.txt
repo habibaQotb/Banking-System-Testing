@@ -1,0 +1,256 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24663 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -----------------< com.example:banking-system-testing >-----------------
+[INFO] Building banking-system-testing 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ banking-system-testing ---
+[INFO] skip non existing resourceDirectory C:\Users\ASUS\OneDrive\Desktop\sem5\CSE341 - Testing\Project\Banking-System-Testing\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ banking-system-testing ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ banking-system-testing ---
+[INFO] skip non existing resourceDirectory C:\Users\ASUS\OneDrive\Desktop\sem5\CSE341 - Testing\Project\Banking-System-Testing\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ banking-system-testing ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.3.0:test (default-test) @ banking-system-testing ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running banking.tdd.CreditScoreServiceTest
+[ERROR] Tests run: 18, Failures: 5, Errors: 13, Skipped: 0, Time elapsed: 0.076 s <<< FAILURE! -- in banking.tdd.CreditScoreServiceTest
+[ERROR] banking.tdd.CreditScoreServiceTest.transferLimitRejectsInvalidScore -- Time elapsed: 0.024 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.UnsupportedOperationException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at banking.tdd.CreditScoreServiceTest.transferLimitRejectsInvalidScore(CreditScoreServiceTest.java:123)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.getTransferLimit(CreditScoreService.java:20)
+	at banking.tdd.CreditScoreServiceTest.lambda$transferLimitRejectsInvalidScore$0(CreditScoreServiceTest.java:123)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+
+[ERROR] banking.tdd.CreditScoreServiceTest.zeroAndNegativeScoresAreInvalid -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.UnsupportedOperationException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at banking.tdd.CreditScoreServiceTest.zeroAndNegativeScoresAreInvalid(CreditScoreServiceTest.java:78)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.checkEligibility(CreditScoreService.java:12)
+	at banking.tdd.CreditScoreServiceTest.lambda$zeroAndNegativeScoresAreInvalid$0(CreditScoreServiceTest.java:78)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+
+[ERROR] banking.tdd.CreditScoreServiceTest.typicalScoresMapToExpectedTier -- Time elapsed: 0.002 s <<< ERROR!
+java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.checkEligibility(CreditScoreService.java:12)
+	at banking.tdd.CreditScoreServiceTest.typicalScoresMapToExpectedTier(CreditScoreServiceTest.java:59)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] banking.tdd.CreditScoreServiceTest.canTransferRejectsInvalidScore -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.UnsupportedOperationException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at banking.tdd.CreditScoreServiceTest.canTransferRejectsInvalidScore(CreditScoreServiceTest.java:101)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.canTransfer(CreditScoreService.java:16)
+	at banking.tdd.CreditScoreServiceTest.lambda$canTransferRejectsInvalidScore$0(CreditScoreServiceTest.java:101)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+
+[ERROR] banking.tdd.CreditScoreServiceTest.limitedScoreCanTransfer -- Time elapsed: 0.001 s <<< ERROR!
+java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.canTransfer(CreditScoreService.java:16)
+	at banking.tdd.CreditScoreServiceTest.limitedScoreCanTransfer(CreditScoreServiceTest.java:91)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] banking.tdd.CreditScoreServiceTest.score649IsLimited -- Time elapsed: 0 s <<< ERROR!
+java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.checkEligibility(CreditScoreService.java:12)
+	at banking.tdd.CreditScoreServiceTest.score649IsLimited(CreditScoreServiceTest.java:44)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] banking.tdd.CreditScoreServiceTest.score499IsDenied -- Time elapsed: 0.001 s <<< ERROR!
+java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.checkEligibility(CreditScoreService.java:12)
+	at banking.tdd.CreditScoreServiceTest.score499IsDenied(CreditScoreServiceTest.java:34)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] banking.tdd.CreditScoreServiceTest.score500IsLimited -- Time elapsed: 0.001 s <<< ERROR!
+java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.checkEligibility(CreditScoreService.java:12)
+	at banking.tdd.CreditScoreServiceTest.score500IsLimited(CreditScoreServiceTest.java:39)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] banking.tdd.CreditScoreServiceTest.fullScoreCanTransfer -- Time elapsed: 0 s <<< ERROR!
+java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.canTransfer(CreditScoreService.java:16)
+	at banking.tdd.CreditScoreServiceTest.fullScoreCanTransfer(CreditScoreServiceTest.java:96)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] banking.tdd.CreditScoreServiceTest.score650IsFull -- Time elapsed: 0 s <<< ERROR!
+java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.checkEligibility(CreditScoreService.java:12)
+	at banking.tdd.CreditScoreServiceTest.score650IsFull(CreditScoreServiceTest.java:49)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] banking.tdd.CreditScoreServiceTest.score299IsInvalid -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.UnsupportedOperationException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at banking.tdd.CreditScoreServiceTest.score299IsInvalid(CreditScoreServiceTest.java:68)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.checkEligibility(CreditScoreService.java:12)
+	at banking.tdd.CreditScoreServiceTest.lambda$score299IsInvalid$0(CreditScoreServiceTest.java:68)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+
+[ERROR] banking.tdd.CreditScoreServiceTest.fullLimitIs10000 -- Time elapsed: 0.001 s <<< ERROR!
+java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.getTransferLimit(CreditScoreService.java:20)
+	at banking.tdd.CreditScoreServiceTest.fullLimitIs10000(CreditScoreServiceTest.java:118)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] banking.tdd.CreditScoreServiceTest.limitedLimitIs1000 -- Time elapsed: 0 s <<< ERROR!
+java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.getTransferLimit(CreditScoreService.java:20)
+	at banking.tdd.CreditScoreServiceTest.limitedLimitIs1000(CreditScoreServiceTest.java:113)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] banking.tdd.CreditScoreServiceTest.score850IsFull -- Time elapsed: 0.001 s <<< ERROR!
+java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.checkEligibility(CreditScoreService.java:12)
+	at banking.tdd.CreditScoreServiceTest.score850IsFull(CreditScoreServiceTest.java:54)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] banking.tdd.CreditScoreServiceTest.score851IsInvalid -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.UnsupportedOperationException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at banking.tdd.CreditScoreServiceTest.score851IsInvalid(CreditScoreServiceTest.java:73)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.checkEligibility(CreditScoreService.java:12)
+	at banking.tdd.CreditScoreServiceTest.lambda$score851IsInvalid$0(CreditScoreServiceTest.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+
+[ERROR] banking.tdd.CreditScoreServiceTest.deniedScoreCannotTransfer -- Time elapsed: 0.001 s <<< ERROR!
+java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.canTransfer(CreditScoreService.java:16)
+	at banking.tdd.CreditScoreServiceTest.deniedScoreCannotTransfer(CreditScoreServiceTest.java:86)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] banking.tdd.CreditScoreServiceTest.score300IsDenied -- Time elapsed: 0 s <<< ERROR!
+java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.checkEligibility(CreditScoreService.java:12)
+	at banking.tdd.CreditScoreServiceTest.score300IsDenied(CreditScoreServiceTest.java:29)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] banking.tdd.CreditScoreServiceTest.deniedLimitIsZero -- Time elapsed: 0 s <<< ERROR!
+java.lang.UnsupportedOperationException: Not implemented yet
+	at banking.CreditScoreService.getTransferLimit(CreditScoreService.java:20)
+	at banking.tdd.CreditScoreServiceTest.deniedLimitIsZero(CreditScoreServiceTest.java:108)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CreditScoreServiceTest.canTransferRejectsInvalidScore:101 Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.UnsupportedOperationException>
+[ERROR]   CreditScoreServiceTest.score299IsInvalid:68 Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.UnsupportedOperationException>
+[ERROR]   CreditScoreServiceTest.score851IsInvalid:73 Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.UnsupportedOperationException>
+[ERROR]   CreditScoreServiceTest.transferLimitRejectsInvalidScore:123 Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.UnsupportedOperationException>
+[ERROR]   CreditScoreServiceTest.zeroAndNegativeScoresAreInvalid:78 Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.UnsupportedOperationException>
+[ERROR] Errors: 
+[ERROR]   CreditScoreServiceTest.deniedLimitIsZero:108 ¯ UnsupportedOperation Not implemented yet
+[ERROR]   CreditScoreServiceTest.deniedScoreCannotTransfer:86 ¯ UnsupportedOperation Not implemented yet
+[ERROR]   CreditScoreServiceTest.fullLimitIs10000:118 ¯ UnsupportedOperation Not implemented yet
+[ERROR]   CreditScoreServiceTest.fullScoreCanTransfer:96 ¯ UnsupportedOperation Not implemented yet
+[ERROR]   CreditScoreServiceTest.limitedLimitIs1000:113 ¯ UnsupportedOperation Not implemented yet
+[ERROR]   CreditScoreServiceTest.limitedScoreCanTransfer:91 ¯ UnsupportedOperation Not implemented yet
+[ERROR]   CreditScoreServiceTest.score300IsDenied:29 ¯ UnsupportedOperation Not implemented yet
+[ERROR]   CreditScoreServiceTest.score499IsDenied:34 ¯ UnsupportedOperation Not implemented yet
+[ERROR]   CreditScoreServiceTest.score500IsLimited:39 ¯ UnsupportedOperation Not implemented yet
+[ERROR]   CreditScoreServiceTest.score649IsLimited:44 ¯ UnsupportedOperation Not implemented yet
+[ERROR]   CreditScoreServiceTest.score650IsFull:49 ¯ UnsupportedOperation Not implemented yet
+[ERROR]   CreditScoreServiceTest.score850IsFull:54 ¯ UnsupportedOperation Not implemented yet
+[ERROR]   CreditScoreServiceTest.typicalScoresMapToExpectedTier:59 ¯ UnsupportedOperation Not implemented yet
+[INFO] 
+[ERROR] Tests run: 18, Failures: 5, Errors: 13, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.109 s
+[INFO] Finished at: 2026-11-28T00:45:01+02:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.3.0:test (default-test) on project banking-system-testing: There are test failures.
+[ERROR] 
+[ERROR] Please refer to C:\Users\ASUS\OneDrive\Desktop\sem5\CSE341 - Testing\Project\Banking-System-Testing\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
