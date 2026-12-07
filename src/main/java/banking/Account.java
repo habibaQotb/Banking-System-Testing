@@ -34,6 +34,7 @@ public class Account {
         if (target == null || amount <= 0) return false;
         if (!"Verified".equals(status)) return false;
         if (amount > balance) return false;
+        if ("Closed".equals(target.status)) return false;
         balance -= amount;
         target.balance += amount;
         return true;
@@ -53,20 +54,22 @@ public class Account {
 
     // Added: Violation -> Suspended transition
     public boolean suspend() {
-        if ("Closed".equals(status)) return false;
+        if ("Closed".equals(status) || "Suspended".equals(status)) return false;
         status = "Suspended";
         return true;
     }
 
+
     // Added: Appeal -> Verified transition (from Suspended)
     public boolean appeal() {
-        if (!"Suspended".equals(status)) return false;
-        status = "Verified";
-        return true;
+        if ("Suspended".equals(status)) { status = "Verified"; return true; }
+        if ("Closed".equals(status))    { status = "Suspended"; return true; }
+        return false;
     }
 
     // Added: AdminAction -> Closed transition
     public boolean close() {
+        if ("Closed".equals(status)) return false;
         status = "Closed";
         return true;
     }
