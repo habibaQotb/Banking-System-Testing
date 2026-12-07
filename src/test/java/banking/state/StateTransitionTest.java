@@ -54,8 +54,8 @@ class AccountStateTest {
     }
 
     @Test
-    void suspendedBlocksTransferAndClosedRejectsAppeal() {
-        // test Suspended blocking transfer and Closed rejecting appeal
+    void suspendedBlocksTransferAndClosedAppealReturnsToSuspended() {
+        // test Suspended blocking transfer and Closed appeal returning to Suspended
         account.verify();
         account.suspend();
         Account receiver = new Account(100.0, "Verified");
@@ -64,7 +64,35 @@ class AccountStateTest {
         assertEquals(500.0, account.getBalance(), 0.01);
 
         account.close();
-        assertFalse(account.appeal());
+        assertTrue(account.appeal());
+        assertEquals("Suspended", account.getStatus());
+    }
+    @Test
+    void transferToClosedAccountIsRejected() {
+        // test that transfer cannot send money into a Closed account
+        account.verify();
+        Account closedReceiver = new Account(100.0, "Closed");
+
+        assertFalse(account.transfer(closedReceiver, 50.0));
+        assertEquals(500.0, account.getBalance(), 0.01);
+        assertEquals(100.0, closedReceiver.getBalance(), 0.01);
+    }
+
+    @Test
+    void suspendRejectedWhenAlreadySuspended() {
+        // test Violation is rejected from Suspended
+        account.suspend();
+        assertFalse(account.suspend());
+        assertEquals("Suspended", account.getStatus());
+    }
+
+    @Test
+    void closeRejectedWhenAlreadyClosed() {
+        // test AdminAction is rejected from Closed.
+        account.close();
+        assertFalse(account.close());
         assertEquals("Closed", account.getStatus());
     }
+
+
 }
