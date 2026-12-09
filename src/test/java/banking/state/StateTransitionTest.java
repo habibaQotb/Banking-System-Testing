@@ -67,6 +67,7 @@ class AccountStateTest {
         assertTrue(account.appeal());
         assertEquals("Suspended", account.getStatus());
     }
+
     @Test
     void transferToClosedAccountIsRejected() {
         // test that transfer cannot send money into a Closed account
@@ -88,11 +89,38 @@ class AccountStateTest {
 
     @Test
     void closeRejectedWhenAlreadyClosed() {
-        // test AdminAction is rejected from Closed.
+        // test AdminAction is rejected from Closed
         account.close();
         assertFalse(account.close());
         assertEquals("Closed", account.getStatus());
     }
 
+    @Test
+    void adminActionClosesUnverifiedAccount() {
+        // test the legal transition Unverified -> Closed
+        assertTrue(account.close());
+        assertEquals("Closed", account.getStatus());
+    }
 
+    @Test
+    void illegalTransitionsAreRejectedAndStateUnchanged() {
+        // test every remaining rejected state/event combination
+        Account a = new Account(500.0, "Unverified");
+        assertFalse(a.appeal());
+        assertEquals("Unverified", a.getStatus());
+
+        a = new Account(500.0, "Verified");
+        assertFalse(a.verify());
+        assertFalse(a.appeal());
+        assertEquals("Verified", a.getStatus());
+
+        a = new Account(500.0, "Suspended");
+        assertFalse(a.verify());
+        assertEquals("Suspended", a.getStatus());
+
+        a = new Account(500.0, "Closed");
+        assertFalse(a.verify());
+        assertFalse(a.suspend());
+        assertEquals("Closed", a.getStatus());
+    }
 }
