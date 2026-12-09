@@ -1,22 +1,23 @@
-# State-Based Testing — Test Cases
+# State-Based Testing: Test Cases
 
-## 1. Merged State Scope
-- Base model: Second state diagram (`Unverified`, `Verified`, `Suspended`, `Closed`, including `Appeal` from `Suspended` to `Verified`)[cite: 4, 14].
-- Merged transitions: `Verify -> Verified`, `Violation -> Suspended`, `AdminAction -> Closed`, and `Appeal -> Verified (from Suspended)`, plus state-gated actions (`deposit`, `withdraw`, `transfer`, view-only checks)[cite: 4, 14, 23, 27].
+Ten JUnit 5 tests in `AccountStateTest.java`. `@BeforeEach` creates an Unverified account with a balance of 500.0, and each test moves it to the state it needs. Balances are compared with a tolerance of 0.01.
 
-## 2. State Test Cases
+| ID | JUnit Test Method | Initial State | Sequence of Actions | Expected Result |
+|---|---|---|---|---|
+| ST-01 | `verifyMovesUnverifiedToVerified` | Unverified | `verify()`, `deposit(100.0)` | verify true, status Verified, deposit true, balance 600.0 |
+| ST-02 | `violationMovesToSuspendedAndBlocksWithdraw` | Unverified | `suspend()`, `withdraw(50.0)` | suspend true, status Suspended, withdraw false, balance 500.0 |
+| ST-03 | `appealMovesSuspendedBackToVerified` | Unverified, then Suspended | `suspend()`, `appeal()`, `withdraw(50.0)` | appeal true, status Verified, withdraw true, balance 450.0 |
+| ST-04 | `adminActionClosesAccountAndBlocksDeposit` | Verified | `verify()`, `close()`, `deposit(100.0)` | close true, status Closed, deposit false, balance 500.0 |
+| ST-05 | `suspendedBlocksTransferAndClosedAppealReturnsToSuspended` | Verified, then Suspended, then Closed | `verify()`, `suspend()`, `transfer(receiver, 50.0)`, `close()`, `appeal()` | transfer false, balance 500.0, appeal true, status Suspended |
+| ST-06 | `transferToClosedAccountIsRejected` | Verified sender, Closed receiver (100.0) | `verify()`, `transfer(closedReceiver, 50.0)` | transfer false, sender 500.0, receiver 100.0 |
+| ST-07 | `suspendRejectedWhenAlreadySuspended` | Unverified, then Suspended | `suspend()`, `suspend()` | second suspend false, status Suspended |
+| ST-08 | `closeRejectedWhenAlreadyClosed` | Unverified, then Closed | `close()`, `close()` | second close false, status Closed |
+| ST-09 | `adminActionClosesUnverifiedAccount` | Unverified | `close()` | close true, status Closed |
+| ST-10 | `illegalTransitionsAreRejectedAndStateUnchanged` | Created directly in each state | `appeal()` on Unverified and Verified, `verify()` on Verified, Suspended and Closed, `suspend()` on Closed | every call false, status unchanged |
 
-| ID | Initial State | Event / Action | Input / Condition | Expected Next State | Expected Result |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| ST-01 | Unverified | Verify | Admin verifies account | Verified | Transition succeeds; account becomes Verified[cite: 4, 14, 27] |
-| ST-02 | Unverified | Violation | Policy/rule violation | Suspended | Transition succeeds; account becomes Suspended[cite: 4, 14, 27] |
-| ST-03 | Verified | Deposit | Valid amount (e.g., `100`) | Verified | Deposit succeeds; balance increases[cite: 4, 18, 23] |
-| ST-04 | Verified | Withdraw | Valid amount within balance (e.g., `50`) | Verified | Withdrawal succeeds; balance decreases[cite: 4, 18, 23] |
-| ST-05 | Verified | Violation | Policy/rule violation | Suspended | Transition succeeds; account becomes Suspended[cite: 4, 14, 27] |
-| ST-06 | Suspended | Withdraw | Attempt withdrawal (e.g., `50`) | Suspended | Blocked (`false`); balance unchanged[cite: 4, 18, 23] |
-| ST-07 | Suspended | Transfer | Attempt transfer (e.g., `50`) | Suspended | Blocked (`false`); balances unchanged[cite: 4, 14, 23] |
-| ST-08 | Suspended | Appeal | Successful appeal | Verified | Restored to Verified; normal actions allowed again[cite: 4, 14, 27] |
-| ST-09 | Verified / Suspended | AdminAction | Admin closes account | Closed | Transition succeeds; account becomes Closed[cite: 4, 14, 27] |
-| ST-10 | Closed | Deposit | Attempt deposit (e.g., `100`) | Closed | Blocked (`false`); balance unchanged[cite: 4, 18, 23] |
-| ST-11 | Closed | Withdraw | Attempt withdrawal (e.g., `50`) | Closed | Blocked (`false`); balance unchanged[cite: 4, 18, 23] |
-| ST-12 | Closed | Appeal | Attempt appeal from Closed | Closed | Rejected (`false`); remains Closed[cite: 4, 14, 23] |
+## Coverage
+
+- **State:** 4 of 4 states (100%).
+- **Event:** 4 of 4 events (100%).
+- **Transition:** 8 of 8 legal transitions (100%).
+- **Rejected transitions:** 8 of 8 (100%).
