@@ -81,7 +81,7 @@ class AccountStateTest {
 
     @Test
     void suspendRejectedWhenAlreadySuspended() {
-        // test Violation is rejected from Suspended
+        // test Violation is  rejected from Suspended
         account.suspend();
         assertFalse(account.suspend());
         assertEquals("Suspended", account.getStatus());

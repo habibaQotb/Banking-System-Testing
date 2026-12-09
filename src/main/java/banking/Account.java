@@ -2,7 +2,7 @@ package banking;
 
 public class Account {
     private double balance;
-    private String status; // "Unverified", "Verified", "Suspended", "Closed"
+    private String status; // "Unverified",  "Verified", "Suspended", "Closed"
 
     public Account(double initialBalance, String initialStatus) {
         this.balance = initialBalance;
