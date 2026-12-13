@@ -1,18 +1,35 @@
 # State Transition Matrix
 
-| Current State | Event / Trigger | Next State | Expected System Behavior |
-| :--- | :--- | :--- | :--- |
-| Unverified | Verify | Verified | Account verified; standard transactions allowed |
-| Unverified | Violation | Suspended | Account suspended; restricted actions blocked |
-| Unverified | AdminAction | Closed | Account closed |
-| Unverified | Deposit / Withdraw / Transfer | Unverified | Blocked / rejected (`false`) until verified |
-| Verified | Violation | Suspended | Account suspended; withdrawal and transfer blocked |
-| Verified | AdminAction | Closed | Account closed; transactions blocked |
-| Verified | Deposit / Withdraw / Transfer | Verified | Allowed (within balance/rules); balance updated |
-| Suspended | Appeal | Verified | Restored to `Verified`; withdrawal and transfer enabled again |
-| Suspended | AdminAction | Closed | Account closed |
-| Suspended | Withdraw / Transfer | Suspended | Illegal action; blocked (`false`), balance unchanged |
-| Suspended | View Statement / Balance | Suspended | Allowed (view-only access) |
-| Closed | Deposit / Withdraw / Transfer | Closed | Illegal action; blocked (`false`), balance unchanged |
-| Closed | Appeal / Verify | Closed | Rejected (`false`); account remains `Closed` |
-| Closed | View Statement / Balance | Closed | Allowed (view-only access)[cite: 2, 4, 14, 23, 27] |
+## Transitions (state × event)
+
+| Current State | Event / Action | Next State | Expected Outcome |
+|---|---|---|---|
+| Unverified | Verify | Verified | Accepted (true) |
+| Unverified | Violation | Suspended | Accepted (true) |
+| Unverified | AdminAction | Closed | Accepted (true) |
+| Unverified | Appeal | Unverified | Rejected (false), state unchanged |
+| Verified | Verify | Verified | Rejected (false), already verified |
+| Verified | Violation | Suspended | Accepted (true) |
+| Verified | AdminAction | Closed | Accepted (true) |
+| Verified | Appeal | Verified | Rejected (false), nothing to appeal |
+| Suspended | Verify | Suspended | Rejected (false), state unchanged |
+| Suspended | Violation | Suspended | Rejected (false), already suspended |
+| Suspended | AdminAction | Closed | Accepted (true) |
+| Suspended | Appeal | Verified | Accepted (true), account is reinstated |
+| Closed | Verify | Closed | Rejected (false), state unchanged |
+| Closed | Violation | Closed | Rejected (false), state unchanged |
+| Closed | AdminAction | Closed | Rejected (false), already closed |
+| Closed | Appeal | Suspended | Accepted (true), reopens to Suspended, not Verified |
+
+16 combinations: 8 legal transitions and 8 rejected ones.
+
+## Operations by state
+
+| State | Deposit | Withdraw | Transfer | View statement |
+|---|---|---|---|---|
+| Unverified | Allowed (given code) | Allowed (given code) | Rejected, only Verified accounts can send | Allowed |
+| Verified | Allowed | Allowed | Allowed, but rejected if the receiver is Closed | Allowed |
+| Suspended | Allowed (given code) | Rejected | Rejected | Allowed |
+| Closed | Rejected | Rejected | Rejected | Allowed |
+
+Rejected operations return `false` and leave the balance unchanged. View statement is read-only and has no method in `Account`, so it is not part of the automated tests.
