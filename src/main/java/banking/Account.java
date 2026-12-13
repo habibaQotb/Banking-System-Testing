@@ -69,7 +69,7 @@ public class Account {
         return true;
     }
 
-    // AdminClose: Verified -> Closed or Suspended -> Closed
+    // AdminClose:  Verified -> Closed or Suspended -> Closed
     public boolean adminClose() {
         if (!"Verified".equals(status) && !"Suspended".equals(status)) return false;
         status = "Closed";

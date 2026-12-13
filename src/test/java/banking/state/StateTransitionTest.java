@@ -134,7 +134,7 @@ class AccountStateTest {
 
     @Test
     void illegalEventsFromSuspendedAreRejected() {
-        // test Suspended rejects AdminVerify, AdminReject and Violation
+        // test  Suspended rejects AdminVerify, AdminReject and Violation
         account.adminVerify();
         account.violation();
         assertFalse(account.adminVerify());
