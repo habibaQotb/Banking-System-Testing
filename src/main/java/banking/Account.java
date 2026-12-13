@@ -46,31 +46,40 @@ public class Account {
         return status;
     }
 
-    // Added: Verify -> Verified
-    public boolean verify() {
+// Register is the constructor: new Account(balance, "Unverified")
+
+    // AdminVerify: Unverified -> Verified
+    public boolean adminVerify() {
         if (!"Unverified".equals(status)) return false;
         status = "Verified";
         return true;
     }
 
-    // Added: Violation -> Suspended (from Unverified or Verified)
-    public boolean suspend() {
-        if ("Closed".equals(status) || "Suspended".equals(status)) return false;
+    // AdminReject: Unverified -> Closed
+    public boolean adminReject() {
+        if (!"Unverified".equals(status)) return false;
+        status = "Closed";
+        return true;
+    }
+
+    // Violation: Verified -> Suspended
+    public boolean violation() {
+        if (!"Verified".equals(status)) return false;
         status = "Suspended";
         return true;
     }
 
-    // Added: Appeal -> Verified (from Suspended) or Suspended (from Closed)
-    public boolean appeal() {
-        if ("Suspended".equals(status)) { status = "Verified"; return true; }
-        if ("Closed".equals(status))    { status = "Suspended"; return true; }
-        return false;
+    // AdminClose: Verified -> Closed or Suspended -> Closed
+    public boolean adminClose() {
+        if (!"Verified".equals(status) && !"Suspended".equals(status)) return false;
+        status = "Closed";
+        return true;
     }
 
-    // Added: AdminAction -> Closed (from Unverified, Verified or Suspended)
-    public boolean close() {
-        if ("Closed".equals(status)) return false;
-        status = "Closed";
+    // Appeal: Suspended -> Verified (Closed is terminal)
+    public boolean appeal() {
+        if (!"Suspended".equals(status)) return false;
+        status = "Verified";
         return true;
     }
 }
