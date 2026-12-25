@@ -51,8 +51,7 @@ class WhiteBoxTest {
             "P7, FFF-TF, Verified,  500.00, 599, true",
             "P8, FFTFTF, Suspended, 100.00, 599, true"
         })
-        void followsValidationPath(String id, String trace, String status, double amount,
-                                   int score, boolean expected) {
+        void followsValidationPath(String id, String trace, String status, double amount, int score, boolean expected) {
             assertEquals(expected, TransactionProcessor.validateTransactionMetrics(
                     amount, 1000, status, score), id + " " + trace);
         }
