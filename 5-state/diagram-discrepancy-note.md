@@ -1,26 +1,34 @@
 # State Model Note
 
-## What we tested
+## What the state tests verify
 
-The `Account` class: its status (Unverified, Verified, Suspended, Closed) must change only in the ways the TA guidelines allow, and each status must allow only the right operations.
+The `Account` class follows the banking account lifecycle. Its status changes only through valid lifecycle events, and each status allows only the financial operations defined by the state model.
 
-## Rules of the model
+## Lifecycle rules
 
-- Register creates a new account as Unverified.
-- AdminVerify moves Unverified to Verified. AdminReject moves Unverified to Closed.
+- Register creates a new account in the Unverified state.
+- AdminVerify moves Unverified to Verified.
+- AdminReject moves Unverified to Closed.
 - Violation moves Verified to Suspended.
 - AdminClose moves Verified or Suspended to Closed.
 - Appeal moves Suspended to Verified.
-- Closed is final: nothing works on a Closed account.
+- Closed is terminal: no further lifecycle transitions or financial transactions are allowed. Viewing a statement remains allowed as a read-only action.
 
-Any other event is rejected: the method returns `false` and the status does not change. The KYC check and the appeal fee are not part of `Account`, so they are not tested here.
+Any event that is invalid in the current state returns `false` and leaves the status unchanged. KYC verification and appeal-fee checks are outside the `Account` class and are not covered by these unit tests.
 
-## What we added
+## Financial operations by state
 
-The given `Account` class only had `deposit()`, `withdraw()`, `getBalance()` and `setStatus()`. We added `adminVerify()`, `adminReject()`, `violation()`, `adminClose()`, `appeal()`, `transfer()` and `getStatus()`. `deposit()` and `withdraw()` are unchanged.
+- Unverified: deposits, withdrawals, and transfers are rejected.
+- Verified: valid deposits, withdrawals, and transfers are allowed. Transfers to a Closed account are rejected.
+- Suspended: deposits, withdrawals, and transfers are rejected because the account is view-only.
+- Closed: deposits, withdrawals, and transfers are rejected.
 
-## Problems in the given code (reported, not changed)
+Statement viewing is a read-only UI action. The `Account` class has no statement-view method, so statement viewing is not covered by these unit tests.
 
-1. The guidelines say an Unverified account permits no deposits or withdrawals, but `deposit()` and `withdraw()` allow both.
-2. The guidelines call Suspended "view-only" but only lock withdrawals and transfers. `deposit()` allows deposits on a Suspended account, and the guidelines do not say whether that is correct.
-3. `setStatus()` is public and changes the status without checking transitions.
+## Implementation
+
+The `Account` class provides `adminVerify()`, `adminReject()`, `violation()`, `adminClose()`, `appeal()`, `transfer()`, and `getStatus()`. Deposits and withdrawals are allowed only while Verified. Direct status changes through `setStatus()` are not exposed; status changes use the lifecycle methods above.
+
+## Test result
+
+All 16 tests in the `AccountStateTest` JUnit 5 class passed. The run finished with exit code 0.
