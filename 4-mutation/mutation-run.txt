@@ -1,0 +1,22 @@
+$ mvn test "-Dtest=AccountTest,MutationTest"
+[INFO]  T E S T S
+[INFO] Running banking.MutationTest
+Original: all tests pass
+M1: KILLED by T02
+M2: KILLED by T04
+M3: KILLED by T01, T05, T06
+M4: KILLED by T09
+M5: KILLED by T10
+M6: KILLED by T07, T09, T12
+M7: KILLED by T11
+M8: KILLED by T02, T03, T04
+M9: KILLED by T07, T09, T12
+M10: KILLED by T13, T14
+M11: KILLED by T13
+Mutation score: 100 * 11 / (11 - 0) = 100.0%
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.497 s -- in banking.MutationTest
+[INFO] Running banking.AccountTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in banking.AccountTest
+[INFO] Results:
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
