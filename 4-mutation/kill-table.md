@@ -2,7 +2,7 @@
 
 The full suite (`AccountTest`, 14 tests) was executed against the original and each mutant. All 14 tests pass on the original.
 
-`MutationTest` runs this automatically: `mvn test "-Dtest=MutationTest"`. The saved output is in [evidence/mutation-run.txt](evidence/mutation-run.txt).
+`MutationTest` runs this automatically: `mvn test "-Dtest=MutationTest"`. The saved output is in [mutation-run.txt](mutation-run.txt).
 
 | Mutant | Test input | Original result | Mutant result | Outcome |
 |---|---|---|---|---|

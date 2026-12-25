@@ -14,8 +14,10 @@ All 3 bugs come from the supplied Java code. They are reported here, not fixed.
 - **Cause:** `Account.deposit()` and `Account.withdraw()` never check for the Unverified status. Only the page disables the buttons.
 - **Severity:** High
 
-[BUG-01 deposit](../src/test/ui/results/screenshots/test_BUG_01_unverified_account%5BdepositBtn%5D.png)
-[BUG-01 withdrawal](../src/test/ui/results/screenshots/test_BUG_01_unverified_account%5BwithdrawBtn%5D.png)
+
+![BUG-01 deposit](../src/test/ui/results/screenshots/test_BUG_01_unverified_account%5BdepositBtn%5D.png)
+
+![BUG-01 withdrawal](../src/test/ui/results/screenshots/test_BUG_01_unverified_account%5BwithdrawBtn%5D.png)
 
 ## BUG-02: Transfer limit is shown in the wrong format
 
@@ -27,7 +29,8 @@ All 3 bugs come from the supplied Java code. They are reported here, not fixed.
 - **Cause:** `ClientController.handleTransfer()` adds the number to the message without formatting it as money.
 - **Severity:** Low
 
-[BUG-02](../src/test/ui/results/screenshots/test_BUG_02_limit_message.png)
+
+![BUG-02](../src/test/ui/results/screenshots/test_BUG_02_limit_message.png)
 
 ## BUG-03: Daily transfer limit is not enforced
 
@@ -39,7 +42,8 @@ All 3 bugs come from the supplied Java code. They are reported here, not fixed.
 - **Cause:** `Account.transfer()` compares each transfer with the $1,000 limit, but no daily total is kept.
 - **Severity:** High
 
-[BUG-03](../src/test/ui/results/screenshots/test_BUG_03_daily_limit.png)
+
+![BUG-03](../src/test/ui/results/screenshots/test_BUG_03_daily_limit.png)
 
 ## Other observations (no automated test)
 

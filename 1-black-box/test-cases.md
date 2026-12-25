@@ -7,7 +7,7 @@ Expected results come from the project guidelines (sections 2, 3, 4 and 7), not 
 - DEP, WD, TR and CS cases are automated in `src/test/java/banking/BlackBoxTest.java` (55 tests).
 - LG and AF cases ran the page's own JavaScript in Node (with a stand-in for the page elements) against `BankServer`. This is not a browser run; the browser tests are in `3-ui`.
 
-Run all: `mvn test -Dtest=BlackBoxTest` (the 13 failures are expected, see Defects).
+Run the 55 Java cases: `mvn test -Dtest=BlackBoxTest` (the 13 failures are expected, see Defects).
 Run without known defects: `mvn test -Dtest=BlackBoxTest -DexcludedGroups=known-defect`
 
 ## Login page
@@ -135,4 +135,4 @@ Input is status, score, amount. Tested through `TransactionProcessor.validateTra
 - Administrator username: the ACC-XXXX rule is for Client IDs, so `admin` is accepted for the Administrator role.
 - Blank password: no message is defined for it.
 - Credit check: the deposit, withdrawal and transfer methods take no credit score, so the rule can only be tested on `TransactionProcessor`. It is not applied to real transactions.
-- `CreditScoreService` (TDD module) uses thresholds 500 and 650, which differ from the guidelines' 600. These black-box cases follow the guidelines.
+- The separate [TDD service](../7-tdd/expected-behavior.md) requires a score of at least 600 for amounts above $500. These black-box credit cases target `TransactionProcessor`.
