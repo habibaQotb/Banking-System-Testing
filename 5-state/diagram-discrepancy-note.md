@@ -27,8 +27,8 @@ Statement viewing is a read-only UI action. The `Account` class has no statement
 
 ## Implementation
 
-The `Account` class provides `adminVerify()`, `adminReject()`, `violation()`, `adminClose()`, `appeal()`, `transfer()`, and `getStatus()`. Deposits and withdrawals are allowed only while Verified. Direct status changes through `setStatus()` are not exposed; status changes use the lifecycle methods above.
+The [lifecycle Account](../src/main/java/banking/state/Account.java) in `banking.state` is separate from the transaction exercise in `banking`, which permits suspended deposits. The lifecycle class provides `adminVerify()`, `adminReject()`, `violation()`, `adminClose()`, `appeal()`, `transfer()`, and `getStatus()`. Deposits and withdrawals are allowed only while Verified. Direct status changes through `setStatus()` are not exposed; status changes use the lifecycle methods above.
 
 ## Test result
 
-All 16 tests in the `AccountStateTest` JUnit 5 class passed. The run finished with exit code 0.
+All 16 tests in the `StateTransitionTest` JUnit 5 class passed. The run finished with exit code 0.

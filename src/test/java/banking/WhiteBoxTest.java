@@ -9,21 +9,12 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-/**
- * White-box tests for the package-private classes in BankingSystemCodePackage.java.
- * Compile the upload and this class together, isolated from the other banking.Account.
- * With JUNIT set to the JUnit Platform Console Standalone 1.11.0 jar, run in this directory:
- * <pre>
- * out=$(mktemp -d)
- * javac --release 17 -cp "$JUNIT" -d "$out" BankingSystemCodePackage.java WhiteBoxTest.java
- * java -jar "$JUNIT" execute -cp "$out" -c banking.WhiteBoxTest
- * </pre>
- */
-class WhiteBoxTest {
+/** Run the entire JUnit suite using the test icon beside WhiteBoxTest. */
+public class WhiteBoxTest {
     private static final double EPSILON = 1e-9;
 
     @Nested
-    class TransactionMetrics {
+    public class TransactionMetrics {
         /*
          * Control flow for non-null status. Each row gives true and false successors.
          * Node   Predicate             True       False
@@ -79,7 +70,7 @@ class WhiteBoxTest {
     }
 
     @Nested
-    class AccountOperations {
+    public class AccountOperations {
         @ParameterizedTest
         @CsvSource({
             "Closed,    10,    false, 100",
@@ -133,9 +124,10 @@ class WhiteBoxTest {
         }
 
         @Test
-        void missingTargetShortCircuitsBeforeStatusLookup() {
+        void missingTargetIsRejectedWithoutChangingSource() {
             Account source = new Account("A", 100, "Verified");
             assertFalse(source.transfer(null, 10, 200));
+            assertEquals("Verified", source.getStatus());
             assertEquals(100, source.getBalance());
         }
 
@@ -152,6 +144,8 @@ class WhiteBoxTest {
             assertTrue(source.transfer(target, amount, limit));
             assertEquals(debitBalance, source.getBalance(), EPSILON);
             assertEquals(creditBalance, target.getBalance(), EPSILON);
+            assertEquals("Verified", source.getStatus());
+            assertEquals("Verified", target.getStatus());
         }
 
         @ParameterizedTest
@@ -185,14 +179,14 @@ class WhiteBoxTest {
     }
 
     @Nested
-    class ServiceAndController {
+    public class ServiceAndController {
         private final AccountService service = new AccountService();
         private final ClientController controller = new ClientController(service);
         private final Account source = new Account("A", 1500, "Verified");
         private final Account target = new Account("B", 25, "Verified");
 
         @BeforeEach
-        void registerAccounts() {
+        public void registerAccounts() {
             service.addAccount(source);
             service.addAccount(target);
         }
@@ -204,7 +198,9 @@ class WhiteBoxTest {
 
         @Test
         void lookupFindsFirstAndLaterMatchesByValueAndExhaustsOnMiss() {
-            assertSame(source, service.findAccount(new String("A")));
+            // Use a distinct String object to detect accidental reference comparisons.
+            String number = String.valueOf(new char[] {'A'});
+            assertSame(source, service.findAccount(number));
             assertSame(target, service.findAccount("B"));
             assertNull(service.findAccount("missing"));
         }
@@ -257,7 +253,7 @@ class WhiteBoxTest {
         @ParameterizedTest
         @ValueSource(doubles = {0, 1000.01})
         void controllerReportsRejectedTransfer(double amount) {
-            // Characterize the upload's actual limit formatting.
+            // Characterize the controller's actual limit formatting.
             assertEquals("Transfer failed: Check status, balance, or transfer limit ($1000.0)",
                     controller.handleTransfer("A", "B", amount));
             assertEquals(1500, source.getBalance());

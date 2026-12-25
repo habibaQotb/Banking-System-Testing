@@ -1,4 +1,4 @@
-package banking.integration;
+package banking;
 
 public class IntegrationTest {
     

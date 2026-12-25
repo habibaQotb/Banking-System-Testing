@@ -1,0 +1,6 @@
+{
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "code-runner.executorMapByGlob": {
+        "*Test.java": "cd \"$workspaceRoot\" && mvn -Dtest=\"$fileNameWithoutExt\" test"
+    }
+}

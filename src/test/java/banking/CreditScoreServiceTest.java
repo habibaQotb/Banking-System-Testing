@@ -1,4 +1,4 @@
-package banking.tdd;
+package banking;
 
 import banking.CreditScoreService;
 import banking.CreditScoreService.Eligibility;
