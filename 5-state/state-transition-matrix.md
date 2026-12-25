@@ -1,39 +1,30 @@
 # State Transition Matrix
 
-## State and event combinations
+Registration is represented by the constructor. The matrix lists all 16 combinations of the four source trigger strings and the four states.
 
-There are 20 state/event combinations: 6 valid transitions and 14 rejected transitions. Register is the initial event that creates an Unverified account.
-
-| Current State | Event | Next State | Expected Outcome |
+| Current state | Trigger | Next state | Expected behavior |
 |---|---|---|---|
-| Unverified | AdminVerify | Verified | Accepted (`true`) |
-| Unverified | AdminReject | Closed | Accepted (`true`) |
-| Unverified | Violation | Unverified | Rejected (`false`); state unchanged |
-| Unverified | AdminClose | Unverified | Rejected (`false`); state unchanged |
-| Unverified | Appeal | Unverified | Rejected (`false`); state unchanged |
-| Verified | AdminVerify | Verified | Rejected (`false`); already Verified |
-| Verified | AdminReject | Verified | Rejected (`false`); state unchanged |
-| Verified | Violation | Suspended | Accepted (`true`) |
-| Verified | AdminClose | Closed | Accepted (`true`) |
-| Verified | Appeal | Verified | Rejected (`false`); nothing to appeal |
-| Suspended | AdminVerify | Suspended | Rejected (`false`); state unchanged |
-| Suspended | AdminReject | Suspended | Rejected (`false`); state unchanged |
-| Suspended | Violation | Suspended | Rejected (`false`); already Suspended |
-| Suspended | AdminClose | Closed | Accepted (`true`) |
-| Suspended | Appeal | Verified | Accepted (`true`) |
-| Closed | AdminVerify | Closed | Rejected (`false`); Closed is terminal |
-| Closed | AdminReject | Closed | Rejected (`false`); Closed is terminal |
-| Closed | Violation | Closed | Rejected (`false`); Closed is terminal |
-| Closed | AdminClose | Closed | Rejected (`false`); Closed is terminal |
-| Closed | Appeal | Closed | Rejected (`false`); Closed is terminal |
+| [Initial] | Register (constructor) | Unverified | Creates the account |
+| Unverified | Verify | Verified | Accepted; status changes |
+| Unverified | Violation | Unverified | Ignored; status unchanged |
+| Unverified | AdminAction | Closed | Accepted; AdminReject path |
+| Unverified | Appeal | Unverified | Ignored; status unchanged |
+| Verified | Verify | Verified | Ignored; status unchanged |
+| Verified | Violation | Suspended | Accepted; status changes |
+| Verified | AdminAction | Closed | Accepted; AdminClose path |
+| Verified | Appeal | Verified | Ignored; status unchanged |
+| Suspended | Verify | Suspended | Ignored; status unchanged |
+| Suspended | Violation | Suspended | Ignored; status unchanged |
+| Suspended | AdminAction | Closed | Accepted; status changes |
+| Suspended | Appeal | Verified | Accepted; status changes |
+| Closed | Verify | Closed | Ignored; status unchanged |
+| Closed | Violation | Closed | Ignored; status unchanged |
+| Closed | AdminAction | Closed | No state change; already Closed |
+| Closed | Appeal | Closed | Ignored; status unchanged |
 
-## Operations allowed in each state
+## Coverage
 
-| State | Deposit | Withdraw | Transfer | View statement |
-|---|---|---|---|---|
-| Unverified | Rejected | Rejected | Rejected | Allowed |
-| Verified | Allowed | Allowed | Allowed, unless the receiver is Closed | Allowed |
-| Suspended | Rejected | Rejected | Rejected | Allowed |
-| Closed | Rejected | Rejected | Rejected | Allowed |
-
-Rejected financial operations return `false` and leave the balance unchanged. Statement viewing is read-only and has no method in `Account`, so it is not part of these automated tests.
+- State coverage: 4 of 4 states (100%)
+- Event coverage: Register plus four `updateStatus()` trigger strings (5 of 5, 100%)
+- Accepted path coverage: Registration plus six state-trigger transitions (7 of 7, 100%)
+- No-change state-trigger coverage: 10 of 10 combinations (100%)
