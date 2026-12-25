@@ -1,6 +1,6 @@
 # Transaction validation paths
 
-The eight cases in [WhiteBoxTest.java](WhiteBoxTest.java) exercise every feasible normal path through `TransactionProcessor.validateTransactionMetrics` in the supplied `BankingSystemCodePackage.java` (lines 179–194). The first seven form an independent basis. P8 checks an additional combination of two previously tested branches.
+The eight cases in [WhiteBoxTest.java](../src/test/java/banking/WhiteBoxTest.java) exercise every feasible normal path through `TransactionProcessor.validateTransactionMetrics` in the supplied `BankingSystemCodePackage.java` (lines 179–194). The first seven form an independent basis. P8 checks an additional combination of two previously tested branches.
 
 ![Control flow through predicates A to F and five returns](control-flow-graph.png)
 

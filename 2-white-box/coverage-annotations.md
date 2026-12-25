@@ -1,6 +1,6 @@
 # White-box coverage annotations
 
-[WhiteBoxTest.java](WhiteBoxTest.java) passed **60 of 60 JUnit cases** against the uploaded `BankingSystemCodePackage.java`. The target method covered **9/9 executable lines, 33/33 bytecode instructions and 12/12 branch outcomes**. The path and condition analysis below follows *Testing Lec2 – White-Box Testing*, slides 10–17 and 21–26.
+[WhiteBoxTest.java](../src/test/java/banking/WhiteBoxTest.java) passed **60 of 60 JUnit cases** against [BankingSystemCodePackage.java](../src/main/java/banking/BankingSystemCodePackage.java). The target method covered **9/9 executable lines, 33/33 bytecode instructions and 12/12 branch outcomes**. The path and condition analysis below follows *Testing Lec2 – White-Box Testing*, slides 10–17 and 21–26.
 
 ## Validation method
 
@@ -19,7 +19,7 @@ The [graph](control-flow-graph.png) labels each condition A–F. The rows below 
 
 ### Statement and decision coverage
 
-P1, P2, P3, P6 and P4 reach all five returns and execute all four guards. The table gives one witness per decision outcome. Line numbers refer to the uploaded source.
+P1, P2, P3, P6 and P4 reach all five returns and execute all four guards. The table gives one witness per decision outcome. Line numbers refer to the linked source.
 
 | Line | Source decision | True | False |
 |---|---|---|---|
@@ -41,17 +41,17 @@ Each pair has four possible input combinations. The table gives the mathematical
 
 The FF input for C and D comes from `checksAdjacentValues`. That test and P1–P8 exercise −0.01, 0 and 0.01 around zero, one cent below, at and above 100 and 500, and scores 599, 600 and 601. P5 and P6 isolate the credit threshold. P6 and P7 isolate the high-value threshold.
 
-## Measured package coverage
+## Measured coverage of the four classes in the source file
 
-JaCoCo 0.8.13 counters below exclude test classes. The run used Eclipse ECJ 3.39.0 targeting Java 17 with debug information, JUnit Platform Console Standalone 1.11.0 and Java 21. Compiler differences can affect bytecode counters.
+JaCoCo 0.8.13 counters below exclude test classes. The run used javac 25.0.4.1 targeting Java 17 with debug information, JUnit Platform Console Standalone 1.11.0 and Java 25. Compiler differences can affect bytecode counters.
 
 | Production class | Executable lines | Branch outcomes | Instructions | Methods |
 |---|---:|---:|---:|---:|
-| Account | 39/39 | 37/37 | 158/158 | 9/9 |
-| AccountService | 14/14 | 8/8 | 59/59 | 5/5 |
+| Account | 36/36 | 37/37 | 163/163 | 9/9 |
+| AccountService | 15/15 | 8/8 | 59/59 | 5/5 |
 | ClientController | 20/20 | 10/10 | 64/64 | 4/4 |
 | TransactionProcessor | 9/10 | 12/12 | 33/36 | 1/2 |
-| **Total** | **82/83** | **67/67** | **314/317** | **19/20** |
+| **Total** | **80/81** | **67/67** | **319/322** | **19/20** |
 
 The uncovered line at 178 represents the implicit TransactionProcessor constructor. Its static validation method requires no instance.
 
@@ -63,15 +63,14 @@ The uncovered line at 178 represents the implicit TransactionProcessor construct
 
 Coverage describes the supplied implementation. For example, P4 and P8 document that it accepts a suspended account at 100, and the controller prints `$1000.0` in its error message. These observations do not establish compliance with the separate project requirements.
 
+## Review scope and open issue
+
+The suite uses statement and branch testing and supplements them with boundary values, as described in the [ISTQB Foundation syllabus](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf) (§§4.2.2 and 4.3). The amount examples use cent increments. The tests check both balances after transfers and create fresh accounts for each invocation. This review does not establish conformity with [ISO/IEC/IEEE 29119-4](https://www.iso.org/standard/79430.html).
+
+A separate probe outside the 60 cases found that both `Double.NaN` and `Double.POSITIVE_INFINITY` pass validation with balance 100, status Verified and score 600. Depositing either into a fresh verified account with balance 100 returns true and leaves the balance non-finite. The graph assumes finite amounts. Add rejection and unchanged-balance regression tests when correcting the production guards.
+
 ## Reproduce the run
 
-Use the original upload because the repository's Maven Account class has a different API. From this directory, set SOURCE to the uploaded Java file and ECJ, JUNIT, AGENT and CLI to the absolute paths of the compiler, console, JaCoCo runtime agent and JaCoCo standalone CLI jars. The commands keep generated files in a temporary directory.
+From the repository root, run `mvn -Dtest=WhiteBoxTest test` to execute all three nested groups. The test belongs to package `banking` so it can access the package-private production classes.
 
-```bash
-out=$(mktemp -d)
-java -jar "$ECJ" -17 -g -proc:none -cp "$JUNIT" -d "$out" "$SOURCE" WhiteBoxTest.java
-java "-javaagent:$AGENT=destfile=$out/test.exec,includes=banking.*" \
-  -jar "$JUNIT" execute -cp "$out" -c banking.WhiteBoxTest --details=summary
-java -jar "$CLI" report "$out/test.exec" --classfiles "$out" --csv "$out/report.csv" --xml "$out/report.xml"
-cat "$out/report.csv"
-```
+For JaCoCo coverage, run [the coverage script](../scripts/white-box-coverage.sh) with `./scripts/white-box-coverage.sh`. It requires a JDK supporting `--release 17`, Bash, curl, shasum and Maven Central access.
