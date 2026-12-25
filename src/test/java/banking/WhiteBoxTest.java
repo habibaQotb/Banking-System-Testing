@@ -1,4 +1,4 @@
-package banking.whitebox;
+package banking;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -8,11 +8,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
-
-import banking.Account;
-import banking.AccountService;
-import banking.ClientController;
-import banking.TransactionProcessor;
 
 /**
  * White-box tests for the package-private classes in BankingSystemCodePackage.java.
@@ -132,9 +127,10 @@ class WhiteBoxTest {
         }
 
         @Test
-        void missingTargetShortCircuitsBeforeStatusLookup() {
+        void missingTargetIsRejectedWithoutChangingSource() {
             Account source = new Account("A", 100, "Verified");
             assertFalse(source.transfer(null, 10, 200));
+            assertEquals("Verified", source.getStatus());
             assertEquals(100, source.getBalance());
         }
 
@@ -151,6 +147,8 @@ class WhiteBoxTest {
             assertTrue(source.transfer(target, amount, limit));
             assertEquals(debitBalance, source.getBalance(), EPSILON);
             assertEquals(creditBalance, target.getBalance(), EPSILON);
+            assertEquals("Verified", source.getStatus());
+            assertEquals("Verified", target.getStatus());
         }
 
         @ParameterizedTest
