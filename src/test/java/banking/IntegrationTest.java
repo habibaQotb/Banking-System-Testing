@@ -2,16 +2,14 @@ package banking;
 
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 class IntegrationTest {
     private static final String SUCCESS = "Withdrawal successful";
-    private static final String FAILURE =
-            "Withdrawal failed: Insufficient funds, suspended/closed account, or invalid amount";
+    private static final String FAILURE = "Withdrawal failed: Insufficient funds, suspended/closed account, or invalid amount";
 
     private final AccountService service = new AccountService();
     private final ClientController controller = new ClientController(service);
