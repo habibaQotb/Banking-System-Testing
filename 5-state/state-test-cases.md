@@ -1,32 +1,24 @@
-# State-Based Testing: Test Cases
+# State-Based Test Cases
 
-The `AccountStateTest` JUnit 5 class contains 16 tests. `@BeforeEach` creates an Unverified account with a balance of 500.0. Tests move the account to the required state before performing actions. Balance comparisons use a tolerance of 0.01.
+The test class uses package `banking`. Each test starts with an Unverified account with a balance of 500.0 unless it creates another account. Balance comparisons use a tolerance of 0.01.
 
-| ID | Test Method | Initial State | Actions | Expected Result |
+| ID | Test method | Initial state | Actions | Expected result |
 |---|---|---|---|---|
-| ST-01 | `registerCreatesUnverifiedAccount` | New account | Create `Account(500.0, "Unverified")` | Status Unverified; balance 500.0 |
-| ST-02 | `adminVerifyMovesUnverifiedToVerified` | Unverified | `adminVerify()`, `deposit(100.0)` | Verification succeeds; status Verified; deposit succeeds; balance 600.0 |
-| ST-03 | `adminRejectMovesUnverifiedToClosed` | Unverified | `adminReject()`, `deposit(100.0)` | Rejection succeeds; status Closed; deposit fails; balance 500.0 |
-| ST-04 | `violationMovesVerifiedToSuspendedAndBlocksWithdrawAndTransfer` | Verified | `violation()`, `withdraw(50.0)`, `transfer(receiver, 50.0)` | Violation succeeds; status Suspended; withdrawal and transfer fail; balances unchanged |
-| ST-05 | `adminCloseMovesVerifiedToClosed` | Verified | `adminClose()` | Close succeeds; status Closed |
-| ST-06 | `appealMovesSuspendedBackToVerified` | Suspended | `appeal()`, `withdraw(50.0)` | Appeal succeeds; status Verified; withdrawal succeeds; balance 450.0 |
-| ST-07 | `adminCloseMovesSuspendedToClosed` | Suspended | `adminClose()`, `withdraw(50.0)` | Close succeeds; status Closed; withdrawal fails; balance 500.0 |
-| ST-08 | `closedIsTerminalAndBlocksEverything` | Closed | Deposit, withdrawal, transfer, and all five lifecycle events | Every call returns false; status remains Closed; balance remains 500.0 |
-| ST-09 | `transferToClosedAccountIsRejected` | Verified sender, Closed receiver | `transfer(closedReceiver, 50.0)` | Transfer fails; sender remains 500.0; receiver remains 100.0 |
-| ST-10 | `illegalEventsFromUnverifiedAreRejected` | Unverified | `violation()`, `adminClose()`, `appeal()` | All return false; status remains Unverified |
-| ST-11 | `illegalEventsFromVerifiedAreRejected` | Verified | `adminVerify()`, `adminReject()`, `appeal()` | All return false; status remains Verified |
-| ST-12 | `illegalEventsFromSuspendedAreRejected` | Suspended | `adminVerify()`, `adminReject()`, `violation()` | All return false; status remains Suspended |
-| ST-13 | `unverifiedBlocksAllTransactions` | Unverified | `deposit(50.0)`, `withdraw(50.0)`, `transfer(receiver, 50.0)` | All return false; both balances and status remain unchanged |
-| ST-14 | `suspendedBlocksDepositWithdrawAndTransfer` | Suspended | `deposit(50.0)`, `withdraw(50.0)`, `transfer(receiver, 50.0)` | All return false; both balances and status remain unchanged |
-| ST-15 | `verifiedAllowsDepositWithdrawAndTransfer` | Verified | `deposit(100.0)`, `withdraw(50.0)`, `transfer(receiver, 25.0)` | All succeed; sender balance 525.0; receiver balance 125.0 |
-| ST-16 | `verifiedWithdrawRejectsZeroAndNegativeAmounts` | Verified | `withdraw(0.0)`, `withdraw(-1.0)` | Both return false; balance remains 500.0 |
+| ST-01 | `registerStartsUnverified` | New account | Create `Account("A-001", 500.0, "Unverified")` | Status Unverified; balance 500.0 |
+| ST-02 | `verifyUnverifiedAccount` | Unverified | `updateStatus("Verify")` | Status becomes Verified |
+| ST-03 | `adminActionClosesUnverified` | Unverified | `updateStatus("AdminAction")` | Status becomes Closed |
+| ST-04 | `violationSuspendsVerified` | Unverified | Verify, then Violation | Status becomes Suspended |
+| ST-05 | `adminActionClosesVerified` | Unverified | Verify, then AdminAction | Status becomes Closed |
+| ST-06 | `appealRestoresVerified` | Unverified | Verify, Violation, then Appeal | Status becomes Verified |
+| ST-07 | `adminActionClosesSuspended` | Unverified | Verify, Violation, then AdminAction | Status becomes Closed |
+| ST-08 | `closedStaysClosed` | Closed | Try all four triggers and financial operations | Triggers do not change status; financial operations return false |
+| ST-09 | `rejectTransferToClosed` | Verified sender; Closed receiver | Transfer 50.0 with limit 1000.0 | Transfer returns false; balances unchanged |
+| ST-10 | `ignoreInvalidUnverifiedTriggers` | Unverified | Violation, Appeal, and an unknown trigger | Status remains Unverified |
+| ST-11 | `ignoreInvalidVerifiedTriggers` | Verified | Repeated Verify, Appeal, and an unknown trigger | Status remains Verified |
+| ST-12 | `ignoreInvalidSuspendedTriggers` | Suspended | Verify, repeated Violation, and an unknown trigger | Status remains Suspended |
+| ST-13 | `unverifiedTransactionsMatchSource` | Unverified | Deposit 50.0, withdraw 20.0, transfer 30.0 | All succeed; sender 500.0, receiver 130.0 |
+| ST-14 | `suspendedTransactionRules` | Suspended | Deposit 50.0, withdraw 50.0, transfer 50.0 | Deposit succeeds; withdrawal and transfer fail; sender 550.0 |
+| ST-15 | `verifiedTransactionsSucceed` | Verified | Deposit 100.0, withdraw 50.0, transfer 25.0 | All succeed; sender 525.0, receiver 125.0 |
+| ST-16 | `rejectInvalidVerifiedWithdrawals` | Verified | Withdraw 0.0 and -1.0 | Both fail; balance remains 500.0 |
 
-## Coverage
-
-- State coverage: 4 of 4 states (100%)
-- Event coverage: 6 of 6 events (100%)
-- Valid transition coverage: 7 of 7 transitions (100%)
-- Rejected transition coverage: 14 of 14 combinations (100%)
-
-All 16 tests passed in JUnit 5; the process finished with exit code 0.
-
+**Run result:** Maven reported 16 tests passed, 0 failures, 0 errors, and 0 skipped for `AccountStateTest`.
