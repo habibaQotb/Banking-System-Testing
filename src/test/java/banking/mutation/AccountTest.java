@@ -33,10 +33,10 @@ public class AccountTest {
         assertTrue(a.deposit(0.01));
         assertEquals(100.01, a.getBalance(), DELTA);
     }
-    @Test void T06_depositSuspendedAllowedByCode() {      // documents actual behaviour
+    @Test void T06_depositSuspendedBlockedByStatus() {
         Account a = new Account(100, "Suspended");
-        assertTrue(a.deposit(50));
-        assertEquals(150, a.getBalance(), DELTA);
+        assertFalse(a.deposit(50));
+        assertEquals(100, a.getBalance(), DELTA);
     }
 
     // ---------- withdraw ----------
