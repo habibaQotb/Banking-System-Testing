@@ -4,7 +4,7 @@
 
 A JUnit 5 test suite was developed to test the `Account` class, focusing on the `deposit()` and `withdraw()` methods.
 
-The test suite contains 12 test cases covering valid operations, invalid inputs, account status restrictions, and balance boundary conditions.
+The test suite contains 14 test cases covering valid operations, invalid inputs, account status restrictions, and balance boundary conditions.
 
 ## Test Cases
 
@@ -22,7 +22,9 @@ The test suite contains 12 test cases covering valid operations, invalid inputs,
 | T10     | Withdrawal from Suspended Account | 100             | Suspended | 40           | Rejected, balance = 100                                    | Rejected, balance = 100   |
 | T11     | Withdrawal from Closed Account    | 100             | Closed    | 40           | Rejected, balance = 100                                    | Rejected, balance = 100   |
 | T12     | Withdrawal Just Below Balance     | 100             | Verified  | 99.99        | Success, balance = 0.01                                    | Success, balance = 0.01   |
+| T13     | Zero Withdrawal                   | 100             | Verified  | 0            | Rejected, balance = 100                                    | Rejected, balance = 100   |
+| T14     | Negative Withdrawal               | 100             | Verified  | -50          | Rejected, balance = 100                                    | Rejected, balance = 100   |
 
 ## Execution Result
 
-All 12 test cases passed successfully when executed against the original `Account` implementation.
+All 14 test cases passed successfully when executed against the original `Account` implementation.

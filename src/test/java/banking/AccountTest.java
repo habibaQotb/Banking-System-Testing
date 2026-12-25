@@ -70,4 +70,14 @@ public class AccountTest {
         assertTrue(a.withdraw(99.99));
         assertEquals(0.01, a.getBalance(), DELTA);
     }
+    @Test void T13_zeroWithdraw() {                       // boundary: 0 is invalid
+        Account a = new Account("A", 100, "Verified");
+        assertFalse(a.withdraw(0));
+        assertEquals(100, a.getBalance(), DELTA);
+    }
+    @Test void T14_negativeWithdraw() {
+        Account a = new Account("A", 100, "Verified");
+        assertFalse(a.withdraw(-50));
+        assertEquals(100, a.getBalance(), DELTA);
+    }
 }
