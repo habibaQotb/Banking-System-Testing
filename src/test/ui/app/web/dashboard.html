@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Client Dashboard</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <h2>Client Account</h2>
+  <div id="summaryCard">
+    <p>Client Name: <b id="clientName"></b></p>
+    <p>Account Number: <b id="accountNumber"></b></p>
+    <p>Balance: <b id="balance"></b></p>
+    <p>Status: <span id="status" class="status"></span></p>
+  </div>
+
+  <label for="amount">Amount ($)</label><br>
+  <input type="text" id="amount" autocomplete="off">
+  <span id="amountError" class="error"></span>
+  <label for="target">Target Account Number (transfer only)</label><br>
+  <input type="text" id="target" autocomplete="off">
+  <span id="targetError" class="error"></span>
+
+  <button id="depositBtn">Deposit</button>
+  <button id="withdrawBtn">Withdraw</button>
+  <button id="transferBtn">Transfer</button>
+  <button id="statementBtn">View Statement</button>
+  <button id="logoutBtn">Logout</button>
+
+  <div id="notification" class="box"></div>
+  <ul id="statement"></ul>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const account = sessionStorage.getItem("account");
+if (sessionStorage.getItem("role") !== "Client") location.replace("login.html");
+
+async function loadData() {
+  return (await fetch("/api/accounts")).json();
+}
+
+async function refresh() {
+  const me = (await loadData()).accounts.find(a => a.number === account);
+  get("clientName").textContent = me.name;
+  get("accountNumber").textContent = me.number;
+  get("balance").textContent = "$" + me.balance.toLocaleString("en-US", {minimumFractionDigits: 2});
+  get("status").textContent = me.status;
+  get("status").className = "status " + me.status;
+  get("depositBtn").disabled = me.status === "Closed" || me.status === "Unverified";
+  get("withdrawBtn").disabled = get("transferBtn").disabled = me.status !== "Verified";
+}
+
+function amountError(amount) {
+  if (!/^-?[0-9]+(\.[0-9]{1,2})?$/.test(amount)) return "Amount must be a number, for example 50 or 50.25.";
+  if (Number(amount) <= 0) return "Amount must be greater than zero.";
+  return "";
+}
+
+async function send(action) {
+  const amount = get("amount").value.trim(), target = get("target").value.trim();
+  get("notification").textContent = "";
+  get("amountError").textContent = amountError(amount);
+  get("targetError").textContent = action === "transfer" && !/^ACC-[0-9]{4}$/.test(target)
+      ? "Invalid format. Expected format: ACC-XXXX." : "";
+  if (get("amountError").textContent || get("targetError").textContent) return;
+
+  const response = await fetch("/api/" + action, {method: "POST", body: new URLSearchParams({account, amount, target})});
+  const result = await response.json();
+  await refresh();
+  get("notification").textContent = result.message;
+}
+
+get("depositBtn").onclick = () => send("deposit");
+get("withdrawBtn").onclick = () => send("withdraw");
+get("transferBtn").onclick = () => send("transfer");
+get("statementBtn").onclick = async () => {
+  const lines = (await loadData()).log.filter(line => line.startsWith(account));
+  get("statement").replaceChildren(...(lines.length ? lines : ["No transactions yet."]).map(line => {
+    const item = document.createElement("li");
+    item.textContent = line;
+    return item;
+  }));
+};
+get("logoutBtn").onclick = () => { sessionStorage.clear(); location.href = "login.html"; };
+
+if (sessionStorage.getItem("role") === "Client") {
+  refresh();
+  setInterval(refresh, 1000);   // picks up status changes made by the administrator
+}
+</script>
+</body>
+</html>

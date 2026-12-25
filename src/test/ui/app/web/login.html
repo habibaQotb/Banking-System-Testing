@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Login</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <h2>Bank Login</h2>
+  <form id="loginForm" novalidate>
+    <label for="username">Username / Client ID</label><br>
+    <input type="text" id="username" autocomplete="off">
+    <span id="usernameError" class="error"></span>
+
+    <label for="password">Password / PIN</label><br>
+    <input type="password" id="password" autocomplete="off">
+    <span id="passwordError" class="error"></span>
+
+    <label><input type="radio" name="role" id="roleClient" value="Client"> Client</label>
+    <label><input type="radio" name="role" id="roleAdmin" value="Administrator"> Administrator</label>
+    <span id="roleError" class="error"></span>
+
+    <button type="submit" id="loginBtn">Login</button>
+  </form>
+  <div id="notification" class="box"></div>
+</main>
+<script>
+const get = id => document.getElementById(id);
+
+function usernameError(user, role) {
+  if (user.trim() === "") return "Client ID cannot be blank.";
+  // The ACC-XXXX rule is for client IDs; the administrator signs in as "admin".
+  if (role !== "Administrator" && !/^ACC-[0-9]{4}$/.test(user)) return "Invalid format. Expected format: ACC-XXXX.";
+  return "";
+}
+
+function passwordError(password) {
+  if (password.length < 4) return "Password must be at least 4 characters long.";
+  if (password.length > 8) return "Password cannot exceed 8 characters.";
+  if (!/^[A-Za-z0-9]+$/.test(password)) return "Password must contain alphanumeric characters only.";
+  return "";
+}
+
+get("loginForm").onsubmit = async event => {
+  event.preventDefault();
+  const selected = document.querySelector("input[name=role]:checked");
+  const role = selected ? selected.value : "";
+  const username = get("username").value, password = get("password").value;
+
+  get("usernameError").textContent = usernameError(username, role);
+  get("passwordError").textContent = passwordError(password);
+  get("roleError").textContent = role ? "" : "Please select a user role.";
+  get("notification").textContent = "";
+  if (get("usernameError").textContent || get("passwordError").textContent || get("roleError").textContent) return;
+
+  const response = await fetch("/api/login", {method: "POST", body: new URLSearchParams({username, password, role})});
+  if (!(await response.json()).ok) {
+    get("notification").textContent = "Login failed: wrong username, password or role.";
+    return;
+  }
+  sessionStorage.setItem("role", role);
+  sessionStorage.setItem("account", username);
+  location.href = role === "Client" ? "dashboard.html" : "admin.html";
+};
+</script>
+</body>
+</html>

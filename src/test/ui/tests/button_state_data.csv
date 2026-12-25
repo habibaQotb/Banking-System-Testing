@@ -1,0 +1,5 @@
+TestID,Account,Status,Color,Deposit,Withdraw,Transfer
+S01,ACC-1001,Verified,green,enabled,enabled,enabled
+S02,ACC-1002,Suspended,orange,enabled,disabled,disabled
+S03,ACC-1003,Closed,red,disabled,disabled,disabled
+S04,ACC-1004,Unverified,lightgray,disabled,disabled,disabled

@@ -1,0 +1,17 @@
+TestID,Username,Password,Role,Field,Expected
+L01,,1234,Client,usernameError,Client ID cannot be blank.
+L02,1001,1234,Client,usernameError,Invalid format. Expected format: ACC-XXXX.
+L03,ACC-100,1234,Client,usernameError,Invalid format. Expected format: ACC-XXXX.
+L04,ACC-10011,1234,Client,usernameError,Invalid format. Expected format: ACC-XXXX.
+L05,ACC-10A1,1234,Client,usernameError,Invalid format. Expected format: ACC-XXXX.
+L06,acc-1001,1234,Client,usernameError,Invalid format. Expected format: ACC-XXXX.
+L07,ACC-1001,,Client,passwordError,Password must be at least 4 characters long.
+L08,ACC-1001,123,Client,passwordError,Password must be at least 4 characters long.
+L09,ACC-1001,123456789,Client,passwordError,Password cannot exceed 8 characters.
+L10,ACC-1001,12@4,Client,passwordError,Password must contain alphanumeric characters only.
+L11,ACC-1001,1234,,roleError,Please select a user role.
+L12,ACC-1001,9999,Client,notification,"Login failed: wrong username, password or role."
+L13,ACC-1001,12345678,Client,notification,"Login failed: wrong username, password or role."
+L14,ACC-9999,1234,Client,notification,"Login failed: wrong username, password or role."
+L15,ACC-1001,1234,Administrator,notification,"Login failed: wrong username, password or role."
+L16,,admin123,Administrator,usernameError,Client ID cannot be blank.

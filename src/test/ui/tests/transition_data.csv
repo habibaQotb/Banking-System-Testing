@@ -1,0 +1,17 @@
+TestID,Account,Status,Button,Allowed,Expected
+A01,ACC-1004,Unverified,Verify,yes,Verified
+A02,ACC-1004,Unverified,Suspend,no,Unverified
+A03,ACC-1004,Unverified,Close,yes,Closed
+A04,ACC-1004,Unverified,Appeal,no,Unverified
+A05,ACC-1001,Verified,Verify,no,Verified
+A06,ACC-1001,Verified,Suspend,yes,Suspended
+A07,ACC-1001,Verified,Close,yes,Closed
+A08,ACC-1001,Verified,Appeal,no,Verified
+A09,ACC-1002,Suspended,Verify,no,Suspended
+A10,ACC-1002,Suspended,Suspend,no,Suspended
+A11,ACC-1002,Suspended,Close,yes,Closed
+A12,ACC-1002,Suspended,Appeal,yes,Verified
+A13,ACC-1003,Closed,Verify,no,Closed
+A14,ACC-1003,Closed,Suspend,no,Closed
+A15,ACC-1003,Closed,Close,no,Closed
+A16,ACC-1003,Closed,Appeal,no,Closed

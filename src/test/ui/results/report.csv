@@ -1,0 +1,247 @@
+TestID,Expected,Actual,Status
+A00 headers,"['Account Number', 'Owner Name', 'Current Status', 'Actions']","['Account Number', 'Owner Name', 'Current Status', 'Actions']",PASS
+A00 rows,6,6,PASS
+A00 buttons,"['Verify', 'Suspend', 'Close', 'Appeal']","['Verify', 'Suspend', 'Close', 'Appeal']",PASS
+A00 buttons,"['Verify', 'Suspend', 'Close', 'Appeal']","['Verify', 'Suspend', 'Close', 'Appeal']",PASS
+A00 buttons,"['Verify', 'Suspend', 'Close', 'Appeal']","['Verify', 'Suspend', 'Close', 'Appeal']",PASS
+A00 buttons,"['Verify', 'Suspend', 'Close', 'Appeal']","['Verify', 'Suspend', 'Close', 'Appeal']",PASS
+A00 buttons,"['Verify', 'Suspend', 'Close', 'Appeal']","['Verify', 'Suspend', 'Close', 'Appeal']",PASS
+A00 buttons,"['Verify', 'Suspend', 'Close', 'Appeal']","['Verify', 'Suspend', 'Close', 'Appeal']",PASS
+A00 first row,"['ACC-1001', 'John Doe', 'Verified']","['ACC-1001', 'John Doe', 'Verified']",PASS
+A00 audit log,1,1,PASS
+A01 start,Unverified,Unverified,PASS
+A01 button,enabled,enabled,PASS
+A01 message,ACC-1004: Status changed from Unverified to Verified,ACC-1004: Status changed from Unverified to Verified,PASS
+A01 status,Verified,Verified,PASS
+A01 audit log,ACC-1004: Status changed from Unverified to Verified,ACC-1004: Status changed from Unverified to Verified,PASS
+A02 start,Unverified,Unverified,PASS
+A02 button,disabled,disabled,PASS
+A02 message,ACC-1004: Action blocked: not allowed for a Unverified account,ACC-1004: Action blocked: not allowed for a Unverified account,PASS
+A02 status,Unverified,Unverified,PASS
+A02 audit log,ACC-1004: Action blocked: not allowed for a Unverified account,ACC-1004: Action blocked: not allowed for a Unverified account,PASS
+A03 start,Unverified,Unverified,PASS
+A03 button,enabled,enabled,PASS
+A03 message,ACC-1004: Status changed from Unverified to Closed,ACC-1004: Status changed from Unverified to Closed,PASS
+A03 status,Closed,Closed,PASS
+A03 audit log,ACC-1004: Status changed from Unverified to Closed,ACC-1004: Status changed from Unverified to Closed,PASS
+A04 start,Unverified,Unverified,PASS
+A04 button,disabled,disabled,PASS
+A04 message,ACC-1004: Action blocked: not allowed for a Unverified account,ACC-1004: Action blocked: not allowed for a Unverified account,PASS
+A04 status,Unverified,Unverified,PASS
+A04 audit log,ACC-1004: Action blocked: not allowed for a Unverified account,ACC-1004: Action blocked: not allowed for a Unverified account,PASS
+A05 start,Verified,Verified,PASS
+A05 button,disabled,disabled,PASS
+A05 message,ACC-1001: Action blocked: not allowed for a Verified account,ACC-1001: Action blocked: not allowed for a Verified account,PASS
+A05 status,Verified,Verified,PASS
+A05 audit log,ACC-1001: Action blocked: not allowed for a Verified account,ACC-1001: Action blocked: not allowed for a Verified account,PASS
+A06 start,Verified,Verified,PASS
+A06 button,enabled,enabled,PASS
+A06 message,ACC-1001: Status changed from Verified to Suspended,ACC-1001: Status changed from Verified to Suspended,PASS
+A06 status,Suspended,Suspended,PASS
+A06 audit log,ACC-1001: Status changed from Verified to Suspended,ACC-1001: Status changed from Verified to Suspended,PASS
+A07 start,Verified,Verified,PASS
+A07 button,enabled,enabled,PASS
+A07 message,ACC-1001: Status changed from Verified to Closed,ACC-1001: Status changed from Verified to Closed,PASS
+A07 status,Closed,Closed,PASS
+A07 audit log,ACC-1001: Status changed from Verified to Closed,ACC-1001: Status changed from Verified to Closed,PASS
+A08 start,Verified,Verified,PASS
+A08 button,disabled,disabled,PASS
+A08 message,ACC-1001: Action blocked: not allowed for a Verified account,ACC-1001: Action blocked: not allowed for a Verified account,PASS
+A08 status,Verified,Verified,PASS
+A08 audit log,ACC-1001: Action blocked: not allowed for a Verified account,ACC-1001: Action blocked: not allowed for a Verified account,PASS
+A09 start,Suspended,Suspended,PASS
+A09 button,disabled,disabled,PASS
+A09 message,ACC-1002: Action blocked: not allowed for a Suspended account,ACC-1002: Action blocked: not allowed for a Suspended account,PASS
+A09 status,Suspended,Suspended,PASS
+A09 audit log,ACC-1002: Action blocked: not allowed for a Suspended account,ACC-1002: Action blocked: not allowed for a Suspended account,PASS
+A10 start,Suspended,Suspended,PASS
+A10 button,disabled,disabled,PASS
+A10 message,ACC-1002: Action blocked: not allowed for a Suspended account,ACC-1002: Action blocked: not allowed for a Suspended account,PASS
+A10 status,Suspended,Suspended,PASS
+A10 audit log,ACC-1002: Action blocked: not allowed for a Suspended account,ACC-1002: Action blocked: not allowed for a Suspended account,PASS
+A11 start,Suspended,Suspended,PASS
+A11 button,enabled,enabled,PASS
+A11 message,ACC-1002: Status changed from Suspended to Closed,ACC-1002: Status changed from Suspended to Closed,PASS
+A11 status,Closed,Closed,PASS
+A11 audit log,ACC-1002: Status changed from Suspended to Closed,ACC-1002: Status changed from Suspended to Closed,PASS
+A12 start,Suspended,Suspended,PASS
+A12 button,enabled,enabled,PASS
+A12 message,ACC-1002: Status changed from Suspended to Verified,ACC-1002: Status changed from Suspended to Verified,PASS
+A12 status,Verified,Verified,PASS
+A12 audit log,ACC-1002: Status changed from Suspended to Verified,ACC-1002: Status changed from Suspended to Verified,PASS
+A13 start,Closed,Closed,PASS
+A13 button,disabled,disabled,PASS
+A13 message,ACC-1003: Action blocked: not allowed for a Closed account,ACC-1003: Action blocked: not allowed for a Closed account,PASS
+A13 status,Closed,Closed,PASS
+A13 audit log,ACC-1003: Action blocked: not allowed for a Closed account,ACC-1003: Action blocked: not allowed for a Closed account,PASS
+A14 start,Closed,Closed,PASS
+A14 button,disabled,disabled,PASS
+A14 message,ACC-1003: Action blocked: not allowed for a Closed account,ACC-1003: Action blocked: not allowed for a Closed account,PASS
+A14 status,Closed,Closed,PASS
+A14 audit log,ACC-1003: Action blocked: not allowed for a Closed account,ACC-1003: Action blocked: not allowed for a Closed account,PASS
+A15 start,Closed,Closed,PASS
+A15 button,disabled,disabled,PASS
+A15 message,ACC-1003: Action blocked: not allowed for a Closed account,ACC-1003: Action blocked: not allowed for a Closed account,PASS
+A15 status,Closed,Closed,PASS
+A15 audit log,ACC-1003: Action blocked: not allowed for a Closed account,ACC-1003: Action blocked: not allowed for a Closed account,PASS
+A16 start,Closed,Closed,PASS
+A16 button,disabled,disabled,PASS
+A16 message,ACC-1003: Action blocked: not allowed for a Closed account,ACC-1003: Action blocked: not allowed for a Closed account,PASS
+A16 status,Closed,Closed,PASS
+A16 audit log,ACC-1003: Action blocked: not allowed for a Closed account,ACC-1003: Action blocked: not allowed for a Closed account,PASS
+A17 before,enabled,enabled,PASS
+A17 table label,Suspended,Suspended,PASS
+A17 withdraw,disabled,disabled,PASS
+A17 transfer,disabled,disabled,PASS
+A17 after appeal,Withdrawal successful,Withdrawal successful,PASS
+D01 name,John Doe,John Doe,PASS
+D01 number,ACC-1001,ACC-1001,PASS
+D01 balance,"$1,000.00","$1,000.00",PASS
+D01 status,True,True,PASS
+D01 amount,True,True,PASS
+D01 target,True,True,PASS
+D01 depositBtn,True,True,PASS
+D01 withdrawBtn,True,True,PASS
+D01 transferBtn,True,True,PASS
+D01 statementBtn,True,True,PASS
+D01 notification,True,True,PASS
+S01 status,Verified,Verified,PASS
+S01 color,#008000,#008000,PASS
+S01 deposit,enabled,enabled,PASS
+S01 withdraw,enabled,enabled,PASS
+S01 transfer,enabled,enabled,PASS
+S01 statement,enabled,enabled,PASS
+S02 status,Suspended,Suspended,PASS
+S02 color,#ffa500,#ffa500,PASS
+S02 deposit,enabled,enabled,PASS
+S02 withdraw,disabled,disabled,PASS
+S02 transfer,disabled,disabled,PASS
+S02 statement,enabled,enabled,PASS
+S03 status,Closed,Closed,PASS
+S03 color,#ff0000,#ff0000,PASS
+S03 deposit,disabled,disabled,PASS
+S03 withdraw,disabled,disabled,PASS
+S03 transfer,disabled,disabled,PASS
+S03 statement,enabled,enabled,PASS
+S04 status,Unverified,Unverified,PASS
+S04 color,#d3d3d3,#d3d3d3,PASS
+S04 deposit,disabled,disabled,PASS
+S04 withdraw,disabled,disabled,PASS
+S04 transfer,disabled,disabled,PASS
+S04 statement,enabled,enabled,PASS
+V01,Amount must be greater than zero.,Amount must be greater than zero.,PASS
+V01 not submitted,,,PASS
+V01 balance,"$1,000.00","$1,000.00",PASS
+V02,Amount must be greater than zero.,Amount must be greater than zero.,PASS
+V02 not submitted,,,PASS
+V02 balance,"$1,000.00","$1,000.00",PASS
+V03,"Amount must be a number, for example 50 or 50.25.","Amount must be a number, for example 50 or 50.25.",PASS
+V03 not submitted,,,PASS
+V03 balance,"$1,000.00","$1,000.00",PASS
+V04,"Amount must be a number, for example 50 or 50.25.","Amount must be a number, for example 50 or 50.25.",PASS
+V04 not submitted,,,PASS
+V04 balance,"$1,000.00","$1,000.00",PASS
+V05,Amount must be greater than zero.,Amount must be greater than zero.,PASS
+V05 not submitted,,,PASS
+V05 balance,"$1,000.00","$1,000.00",PASS
+V06,Amount must be greater than zero.,Amount must be greater than zero.,PASS
+V06 not submitted,,,PASS
+V06 balance,"$1,000.00","$1,000.00",PASS
+V07,"Amount must be a number, for example 50 or 50.25.","Amount must be a number, for example 50 or 50.25.",PASS
+V07 not submitted,,,PASS
+V07 balance,"$1,000.00","$1,000.00",PASS
+V08,Amount must be greater than zero.,Amount must be greater than zero.,PASS
+V08 not submitted,,,PASS
+V08 balance,"$1,000.00","$1,000.00",PASS
+V09,Amount must be greater than zero.,Amount must be greater than zero.,PASS
+V09 not submitted,,,PASS
+V09 balance,"$1,000.00","$1,000.00",PASS
+V10,"Amount must be a number, for example 50 or 50.25.","Amount must be a number, for example 50 or 50.25.",PASS
+V10 not submitted,,,PASS
+V10 balance,"$1,000.00","$1,000.00",PASS
+V11,Invalid format. Expected format: ACC-XXXX.,Invalid format. Expected format: ACC-XXXX.,PASS
+V11 balance,"$1,000.00","$1,000.00",PASS
+V12,Invalid format. Expected format: ACC-XXXX.,Invalid format. Expected format: ACC-XXXX.,PASS
+V12 balance,"$1,000.00","$1,000.00",PASS
+T01,Deposit successful,Deposit successful,PASS
+T01 balance,"$1,250.50","$1,250.50",PASS
+T02,Deposit successful,Deposit successful,PASS
+T02 balance,"$1,000.01","$1,000.01",PASS
+T03,Withdrawal successful,Withdrawal successful,PASS
+T03 balance,$600.00,$600.00,PASS
+T04,Withdrawal successful,Withdrawal successful,PASS
+T04 balance,$0.00,$0.00,PASS
+T05,"Withdrawal failed: Insufficient funds, suspended/closed account, or invalid amount","Withdrawal failed: Insufficient funds, suspended/closed account, or invalid amount",PASS
+T05 balance,"$1,000.00","$1,000.00",PASS
+T06,Transfer successful,Transfer successful,PASS
+T06 balance,$700.00,$700.00,PASS
+T07,Transfer successful,Transfer successful,PASS
+T07 balance,"$4,000.00","$4,000.00",PASS
+T08,Transfer failed: Account not found,Transfer failed: Account not found,PASS
+T08 balance,"$1,000.00","$1,000.00",PASS
+T09,Deposit successful,Deposit successful,PASS
+T09 balance,$600.00,$600.00,PASS
+T10,"Transfer failed: Check status, balance, or transfer limit","Transfer failed: Check status, balance, or transfer limit",PASS
+T10 balance,"$5,000.00","$5,000.00",PASS
+T11,"Transfer failed: Check status, balance, or transfer limit","Transfer failed: Check status, balance, or transfer limit",PASS
+T11 balance,$200.00,$200.00,PASS
+T12,"$5,300.00","$5,300.00",PASS
+T13,ACC-1001: Deposit successful $50.00,ACC-1001: Deposit successful $50.00,PASS
+F01,True,True,PASS
+F01 balance,$500.00,$500.00,PASS
+F02,True,True,PASS
+F02 balance,$500.00,$500.00,PASS
+F03,True,True,PASS
+F03 balance,$300.00,$300.00,PASS
+F04,True,True,PASS
+F04 balance,$300.00,$300.00,PASS
+F05,True,True,PASS
+F05 balance,$300.00,$300.00,PASS
+BUG-01 depositBtn,$100.00,$150.00,FAIL
+BUG-01 withdrawBtn,$100.00,$50.00,FAIL
+BUG-02,"Transfer failed: Check status, balance, or transfer limit ($1,000.00)","Transfer failed: Check status, balance, or transfer limit ($1000.0)",FAIL
+BUG-03 first transfer,Transfer successful,Transfer successful,PASS
+BUG-03 second transfer,"$4,400.00","$3,800.00",FAIL
+L00 username,True,True,PASS
+L00 password,True,True,PASS
+L00 roleClient,True,True,PASS
+L00 roleAdmin,True,True,PASS
+L00 loginBtn,True,True,PASS
+L00 notification,True,True,PASS
+L01,Client ID cannot be blank.,Client ID cannot be blank.,PASS
+L01 stays on login,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS
+L02,Invalid format. Expected format: ACC-XXXX.,Invalid format. Expected format: ACC-XXXX.,PASS
+L02 stays on login,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS
+L03,Invalid format. Expected format: ACC-XXXX.,Invalid format. Expected format: ACC-XXXX.,PASS
+L03 stays on login,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS
+L04,Invalid format. Expected format: ACC-XXXX.,Invalid format. Expected format: ACC-XXXX.,PASS
+L04 stays on login,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS
+L05,Invalid format. Expected format: ACC-XXXX.,Invalid format. Expected format: ACC-XXXX.,PASS
+L05 stays on login,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS
+L06,Invalid format. Expected format: ACC-XXXX.,Invalid format. Expected format: ACC-XXXX.,PASS
+L06 stays on login,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS
+L07,Password must be at least 4 characters long.,Password must be at least 4 characters long.,PASS
+L07 stays on login,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS
+L08,Password must be at least 4 characters long.,Password must be at least 4 characters long.,PASS
+L08 stays on login,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS
+L09,Password cannot exceed 8 characters.,Password cannot exceed 8 characters.,PASS
+L09 stays on login,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS
+L10,Password must contain alphanumeric characters only.,Password must contain alphanumeric characters only.,PASS
+L10 stays on login,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS
+L11,Please select a user role.,Please select a user role.,PASS
+L11 stays on login,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS
+L12,"Login failed: wrong username, password or role.","Login failed: wrong username, password or role.",PASS
+L12 stays on login,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS
+L13,"Login failed: wrong username, password or role.","Login failed: wrong username, password or role.",PASS
+L13 stays on login,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS
+L14,"Login failed: wrong username, password or role.","Login failed: wrong username, password or role.",PASS
+L14 stays on login,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS
+L15,"Login failed: wrong username, password or role.","Login failed: wrong username, password or role.",PASS
+L15 stays on login,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS
+L16,Client ID cannot be blank.,Client ID cannot be blank.,PASS
+L16 stays on login,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS
+L17,http://127.0.0.1:61428/dashboard.html,http://127.0.0.1:61428/dashboard.html,PASS
+L18,http://127.0.0.1:61428/admin.html,http://127.0.0.1:61428/admin.html,PASS
+L19,Bank Login,Bank Login,PASS
+L20,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS
+L21,http://127.0.0.1:61428/login.html,http://127.0.0.1:61428/login.html,PASS

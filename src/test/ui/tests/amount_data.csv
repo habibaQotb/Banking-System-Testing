@@ -1,0 +1,11 @@
+TestID,Button,Amount,Expected
+V01,depositBtn,-100,Amount must be greater than zero.
+V02,depositBtn,0,Amount must be greater than zero.
+V03,depositBtn,abc,"Amount must be a number, for example 50 or 50.25."
+V04,depositBtn,,"Amount must be a number, for example 50 or 50.25."
+V05,withdrawBtn,-1,Amount must be greater than zero.
+V06,withdrawBtn,0,Amount must be greater than zero.
+V07,withdrawBtn,12abc,"Amount must be a number, for example 50 or 50.25."
+V08,transferBtn,-50,Amount must be greater than zero.
+V09,transferBtn,0,Amount must be greater than zero.
+V10,transferBtn,$50,"Amount must be a number, for example 50 or 50.25."

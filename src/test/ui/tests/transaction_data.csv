@@ -1,0 +1,10 @@
+TestID,Account,Button,Amount,Target,Message,Balance
+T01,ACC-1001,depositBtn,250.50,,Deposit successful,"$1,250.50"
+T02,ACC-1001,depositBtn,0.01,,Deposit successful,"$1,000.01"
+T03,ACC-1001,withdrawBtn,400,,Withdrawal successful,$600.00
+T04,ACC-1001,withdrawBtn,1000,,Withdrawal successful,$0.00
+T05,ACC-1001,withdrawBtn,1000.01,,"Withdrawal failed: Insufficient funds, suspended/closed account, or invalid amount","$1,000.00"
+T06,ACC-1001,transferBtn,300,ACC-1005,Transfer successful,$700.00
+T07,ACC-1005,transferBtn,1000,ACC-1001,Transfer successful,"$4,000.00"
+T08,ACC-1001,transferBtn,100,ACC-9999,Transfer failed: Account not found,"$1,000.00"
+T09,ACC-1002,depositBtn,100,,Deposit successful,$600.00

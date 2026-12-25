@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Admin Dashboard</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="wide">
+  <h2>Admin Dashboard</h2>
+  <table id="accountsTable">
+    <thead><tr><th>Account Number</th><th>Owner Name</th><th>Current Status</th><th>Actions</th></tr></thead>
+    <tbody id="accountRows"></tbody>
+  </table>
+  <div id="notification" class="box"></div>
+  <h3>Activity / Audit Log</h3>
+  <ul id="auditLog"></ul>
+  <button id="logoutBtn">Logout</button>
+</main>
+<script>
+const get = id => document.getElementById(id);
+if (sessionStorage.getItem("role") !== "Administrator") location.replace("login.html");
+
+// Button label -> trigger name used by Account.updateStatus()
+const TRIGGERS = {Verify: "Verify", Suspend: "Violation", Close: "AdminAction", Appeal: "Appeal"};
+// Legal actions for each state, from the state transition matrix
+const ALLOWED = {Unverified: ["Verify", "Close"], Verified: ["Suspend", "Close"], Suspended: ["Appeal", "Close"], Closed: []};
+
+async function refresh() {
+  const data = await (await fetch("/api/accounts")).json();
+  get("accountRows").replaceChildren(...data.accounts.map(a => {
+    const row = document.createElement("tr");
+    row.innerHTML = `<td>${a.number}</td><td>${a.name}</td>
+      <td><span id="status-${a.number}" class="status ${a.status}">${a.status}</span></td>
+      <td>${Object.keys(TRIGGERS).map(action =>
+        `<button id="${action}-${a.number}" onclick="act('${a.number}', '${action}')"
+          ${ALLOWED[a.status].includes(action) ? "" : "disabled"}>${action}</button>`).join("")}</td>`;
+    return row;
+  }));
+  get("auditLog").replaceChildren(...data.log.map(line => {
+    const item = document.createElement("li");
+    item.textContent = line;
+    return item;
+  }));
+}
+
+async function act(account, action) {
+  const response = await fetch("/api/status", {method: "POST", body: new URLSearchParams({account, trigger: TRIGGERS[action]})});
+  const result = await response.json();
+  await refresh();
+  get("notification").textContent = account + ": " + result.message;
+}
+
+get("logoutBtn").onclick = () => { sessionStorage.clear(); location.href = "login.html"; };
+if (sessionStorage.getItem("role") === "Administrator") refresh();
+</script>
+</body>
+</html>
