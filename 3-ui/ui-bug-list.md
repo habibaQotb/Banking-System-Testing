@@ -45,5 +45,3 @@ All 3 bugs come from the supplied Java code. They are reported here, not fixed.
 
 - **Transfer from an Unverified account:** a request sent straight to the server succeeds. The cause is the same as BUG-01.
 - **Transfer to the same account:** the message says "Transfer successful", but the balance does not change.
-- **Amount `NaN`:** the dashboard rejects it, but a request sent straight to the server is accepted and the balance becomes `NaN`.
-- **Wording:** the admin page says "not allowed for a Unverified acc
