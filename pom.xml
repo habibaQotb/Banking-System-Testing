@@ -34,7 +34,11 @@
       <artifactId>junit-jupiter-api</artifactId>
       <scope>test</scope>
     </dependency>
-    <!-- Optionally: parameterized tests support -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-engine</artifactId>
+      <scope>test</scope>
+    </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter-params</artifactId>
@@ -87,29 +91,4 @@
       </plugins>
     </pluginManagement>
   </build>
-
-  <profiles>
-    <!-- Surefire selects tests after compilation. Isolate this suite from incompatible Account tests. -->
-    <profile>
-      <id>white-box</id>
-      <activation>
-        <property>
-          <name>test</name>
-          <value>WhiteBoxTest</value>
-        </property>
-      </activation>
-      <build>
-        <plugins>
-          <plugin>
-            <artifactId>maven-compiler-plugin</artifactId>
-            <configuration>
-              <testIncludes>
-                <testInclude>banking/WhiteBoxTest.java</testInclude>
-              </testIncludes>
-            </configuration>
-          </plugin>
-        </plugins>
-      </build>
-    </profile>
-  </profiles>
 </project>

@@ -1,6 +1,6 @@
 # White-box coverage annotations
 
-[WhiteBoxTest.java](../src/test/java/banking/WhiteBoxTest.java) passed **60 of 60 JUnit cases** against [BankingSystemCodePackage.java](../src/main/java/banking/BankingSystemCodePackage.java). The target method covered **9/9 executable lines, 33/33 bytecode instructions and 12/12 branch outcomes**. The path and condition analysis below follows *Testing Lec2 – White-Box Testing*, slides 10–17 and 21–26.
+[WhiteBoxTest.java](../src/test/java/banking/WhiteBoxTest.java) passed **60 of 60 JUnit cases** against [the banking classes](../src/main/java/banking). The target method covered **9/9 executable lines, 33/33 bytecode instructions and 12/12 branch outcomes**. The path and condition analysis below follows *Testing Lec2 – White-Box Testing*, slides 10–17 and 21–26.
 
 ## Validation method
 
@@ -8,25 +8,25 @@ The [graph](control-flow-graph.png) labels each condition A–F. The rows below 
 
 | Case | A closed | B ≤ 0 | C suspended | D > 100 | E score < 600 | F > 500 | Return line |
 |---|---|---|---|---|---|---|---|
-| P1 | T | — | — | — | — | — | 182 false |
-| P2 | F | T | — | — | — | — | 185 false |
-| P3 | F | F | T | T | — | — | 188 false |
-| P4 | F | F | T | F | F | — | 193 true |
-| P5 | F | F | F | — | F | — | 193 true |
-| P6 | F | F | F | — | T | T | 191 false |
-| P7 | F | F | F | — | T | F | 193 true |
-| P8 | F | F | T | F | T | F | 193 true |
+| P1 | T | — | — | — | — | — | 10 false |
+| P2 | F | T | — | — | — | — | 13 false |
+| P3 | F | F | T | T | — | — | 16 false |
+| P4 | F | F | T | F | F | — | 21 true |
+| P5 | F | F | F | — | F | — | 21 true |
+| P6 | F | F | F | — | T | T | 19 false |
+| P7 | F | F | F | — | T | F | 21 true |
+| P8 | F | F | T | F | T | F | 21 true |
 
 ### Statement and decision coverage
 
-P1, P2, P3, P6 and P4 reach all five returns and execute all four guards. The table gives one witness per decision outcome. Line numbers refer to the linked source.
+P1, P2, P3, P6 and P4 reach all five returns and execute all four guards. The table gives one witness per decision outcome. Line numbers refer to [TransactionProcessor.java](../src/main/java/banking/TransactionProcessor.java). The PNG uses the original combined file’s numbering. Subtract 172 to map its labels to this file.
 
 | Line | Source decision | True | False |
 |---|---|---|---|
-| 181 | A | P1 | P2 |
-| 184 | B | P2 | P3 |
-| 187 | C && D | P3 | P4 |
-| 190 | E && F | P6 | P7 |
+| 9 | A | P1 | P2 |
+| 12 | B | P2 | P3 |
+| 15 | C && D | P3 | P4 |
+| 18 | E && F | P6 | P7 |
 
 All **8/8 source decision outcomes** and **12/12 atomic condition outcomes** occur. Every column A–F contains both T and F. [Path analysis](path-analysis.md) explains the **7/7 basis paths** and **8/8 feasible normal paths**.
 
@@ -41,7 +41,7 @@ Each pair has four possible input combinations. The table gives the mathematical
 
 The FF input for C and D comes from `checksAdjacentValues`. That test and P1–P8 exercise −0.01, 0 and 0.01 around zero, one cent below, at and above 100 and 500, and scores 599, 600 and 601. P5 and P6 isolate the credit threshold. P6 and P7 isolate the high-value threshold.
 
-## Measured coverage of the four classes in the source file
+## Measured coverage of the four banking classes
 
 JaCoCo 0.8.13 counters below exclude test classes. The run used javac 25.0.4.1 targeting Java 17 with debug information, JUnit Platform Console Standalone 1.11.0 and Java 25. Compiler differences can affect bytecode counters.
 
@@ -53,7 +53,7 @@ JaCoCo 0.8.13 counters below exclude test classes. The run used javac 25.0.4.1 t
 | TransactionProcessor | 9/10 | 12/12 | 33/36 | 1/2 |
 | **Total** | **80/81** | **67/67** | **319/322** | **19/20** |
 
-The uncovered line at 178 represents the implicit TransactionProcessor constructor. Its static validation method requires no instance.
+The uncovered line at 6 represents the implicit TransactionProcessor constructor. Its static validation method requires no instance.
 
 | JUnit group | Cases | Main checks |
 |---|---:|---|
@@ -71,6 +71,4 @@ A separate probe outside the 60 cases found that both `Double.NaN` and `Double.P
 
 ## Reproduce the run
 
-From the repository root, run `mvn -Dtest=WhiteBoxTest test` to execute all three nested groups. The test belongs to package `banking` so it can access the package-private production classes.
-
-For JaCoCo coverage, run [the coverage script](../scripts/white-box-coverage.sh) with `./scripts/white-box-coverage.sh`. It requires a JDK supporting `--release 17`, Bash, curl, shasum and Maven Central access.
+In VS Code, open [WhiteBoxTest.java](../src/test/java/banking/WhiteBoxTest.java) and click the test icon beside the class declaration to run all three JUnit groups.

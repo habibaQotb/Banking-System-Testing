@@ -9,15 +9,12 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-/**
- * White-box tests for the package-private classes in BankingSystemCodePackage.java.
- * From the repository root, run {@code mvn -Dtest=WhiteBoxTest test} or {@code ./scripts/white-box-coverage.sh} for coverage.
- */
-class WhiteBoxTest {
+/** Run the entire JUnit suite using the test icon beside WhiteBoxTest. */
+public class WhiteBoxTest {
     private static final double EPSILON = 1e-9;
 
     @Nested
-    class TransactionMetrics {
+    public class TransactionMetrics {
         /*
          * Control flow for non-null status. Each row gives true and false successors.
          * Node   Predicate             True       False
@@ -73,7 +70,7 @@ class WhiteBoxTest {
     }
 
     @Nested
-    class AccountOperations {
+    public class AccountOperations {
         @ParameterizedTest
         @CsvSource({
             "Closed,    10,    false, 100",
@@ -182,14 +179,14 @@ class WhiteBoxTest {
     }
 
     @Nested
-    class ServiceAndController {
+    public class ServiceAndController {
         private final AccountService service = new AccountService();
         private final ClientController controller = new ClientController(service);
         private final Account source = new Account("A", 1500, "Verified");
         private final Account target = new Account("B", 25, "Verified");
 
         @BeforeEach
-        void registerAccounts() {
+        public void registerAccounts() {
             service.addAccount(source);
             service.addAccount(target);
         }
@@ -201,7 +198,9 @@ class WhiteBoxTest {
 
         @Test
         void lookupFindsFirstAndLaterMatchesByValueAndExhaustsOnMiss() {
-            assertSame(source, service.findAccount(new String("A")));
+            // Use a distinct String object to detect accidental reference comparisons.
+            String number = String.valueOf(new char[] {'A'});
+            assertSame(source, service.findAccount(number));
             assertSame(target, service.findAccount("B"));
             assertNull(service.findAccount("missing"));
         }
