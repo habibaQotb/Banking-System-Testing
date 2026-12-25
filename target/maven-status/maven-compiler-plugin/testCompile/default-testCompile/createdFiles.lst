@@ -1,7 +1,0 @@
-banking/mutation/AccountTest.class
-banking/blackbox/BlackBoxTest.class
-banking/tdd/CreditScoreServiceTest.class
-banking/whitebox/WhiteBoxTest.class
-banking/integration/IntegrationTest.class
-banking/state/AccountStateTest.class
-banking/ui/UITest.class
