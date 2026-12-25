@@ -5,11 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * State-based tests written for the Account API in the TA-provided source.
- * Keep this test in package banking because the supplied Account class is
- * package-private. Expected behavior follows that supplied source.
- */
+
 class AccountStateTest {
 
     private Account account;
