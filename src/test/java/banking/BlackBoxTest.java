@@ -1,4 +1,4 @@
-package banking.blackbox;
+package banking;
 
 public class BlackBoxTest {
     
