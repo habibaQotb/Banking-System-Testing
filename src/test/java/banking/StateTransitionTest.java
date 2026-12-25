@@ -1,160 +1,188 @@
-package banking;
+package banking.state;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.*;
 
-
-class AccountStateTest {
+class StateTransitionTest {
 
     private Account account;
 
     @BeforeEach
     void setUp() {
-        account = new Account("A-001", 500.0, "Unverified");
+        // Register: a new account starts as Unverified
+        account = new Account(500.0, "Unverified");
     }
 
     @Test
-    void registerStartsUnverified() {
+    void registerCreatesUnverifiedAccount() {
+        // test Register -> Unverified
         assertEquals("Unverified", account.getStatus());
         assertEquals(500.0, account.getBalance(), 0.01);
     }
 
     @Test
-    void verifyUnverifiedAccount() {
-        account.updateStatus("Verify");
+    void adminVerifyMovesUnverifiedToVerified() {
+        // test AdminVerify: Unverified -> Verified
+        assertTrue(account.adminVerify());
         assertEquals("Verified", account.getStatus());
+        assertTrue(account.deposit(100.0));
+        assertEquals(600.0, account.getBalance(), 0.01);
     }
 
     @Test
-    void adminActionClosesUnverified() {
-        account.updateStatus("AdminAction"); // AdminReject for Unverified
+    void adminRejectMovesUnverifiedToClosed() {
+        // test AdminReject: Unverified -> Closed
+        assertTrue(account.adminReject());
         assertEquals("Closed", account.getStatus());
+        assertFalse(account.deposit(100.0));
+        assertEquals(500.0, account.getBalance(), 0.01);
     }
 
     @Test
-    void violationSuspendsVerified() {
-        account.updateStatus("Verify");
-        account.updateStatus("Violation");
+    void violationMovesVerifiedToSuspendedAndBlocksWithdrawAndTransfer() {
+        // test Violation: Verified -> Suspended, then blocked withdraw and transfer
+        account.adminVerify();
+        Account receiver = new Account(100.0, "Verified");
+
+        assertTrue(account.violation());
         assertEquals("Suspended", account.getStatus());
+        assertFalse(account.withdraw(50.0));
+        assertFalse(account.transfer(receiver, 50.0));
+        assertEquals(500.0, account.getBalance(), 0.01);
+        assertEquals(100.0, receiver.getBalance(), 0.01);
     }
 
     @Test
-    void adminActionClosesVerified() {
-        account.updateStatus("Verify");
-        account.updateStatus("AdminAction"); // AdminClose for Verified
+    void adminCloseMovesVerifiedToClosed() {
+        // test AdminClose: Verified -> Closed
+        account.adminVerify();
+        assertTrue(account.adminClose());
         assertEquals("Closed", account.getStatus());
     }
 
     @Test
-    void appealRestoresVerified() {
-        account.updateStatus("Verify");
-        account.updateStatus("Violation");
-        account.updateStatus("Appeal");
+    void appealMovesSuspendedBackToVerified() {
+        // test Appeal: Suspended -> Verified
+        account.adminVerify();
+        account.violation();
+        assertTrue(account.appeal());
         assertEquals("Verified", account.getStatus());
+        assertTrue(account.withdraw(50.0));
+        assertEquals(450.0, account.getBalance(), 0.01);
     }
 
     @Test
-    void adminActionClosesSuspended() {
-        account.updateStatus("Verify");
-        account.updateStatus("Violation");
-        account.updateStatus("AdminAction"); // AdminClose for Suspended
+    void adminCloseMovesSuspendedToClosed() {
+        // test AdminClose: Suspended -> Closed
+        account.adminVerify();
+        account.violation();
+        assertTrue(account.adminClose());
         assertEquals("Closed", account.getStatus());
+        assertFalse(account.withdraw(50.0));
+        assertEquals(500.0, account.getBalance(), 0.01);
     }
 
     @Test
-    void closedStaysClosed() {
-        Account closed = new Account("C-001", 500.0, "Closed");
-        Account receiver = new Account("V-002", 100.0, "Verified");
+    void closedIsTerminalAndBlocksEverything() {
+        // test Closed: all operations and all five events are rejected
+        Account closed = new Account(500.0, "Closed");
+        Account receiver = new Account(100.0, "Verified");
 
-        closed.updateStatus("Verify");
-        closed.updateStatus("Violation");
-        closed.updateStatus("AdminAction");
-        closed.updateStatus("Appeal");
-        assertFalse(closed.deposit(10.0));
-        assertFalse(closed.withdraw(10.0));
-        assertFalse(closed.transfer(receiver, 10.0, 1000.0));
+        assertFalse(closed.deposit(100.0));
+        assertFalse(closed.withdraw(50.0));
+        assertFalse(closed.transfer(receiver, 50.0));
+        assertFalse(closed.adminVerify());
+        assertFalse(closed.adminReject());
+        assertFalse(closed.violation());
+        assertFalse(closed.adminClose());
+        assertFalse(closed.appeal());
         assertEquals("Closed", closed.getStatus());
         assertEquals(500.0, closed.getBalance(), 0.01);
     }
 
     @Test
-    void rejectTransferToClosed() {
-        account.updateStatus("Verify");
-        Account closedReceiver = new Account("C-002", 100.0, "Closed");
+    void transferToClosedAccountIsRejected() {
+        // test that transfer cannot send money into a Closed account
+        account.adminVerify();
+        Account closedReceiver = new Account(100.0, "Closed");
 
-        assertFalse(account.transfer(closedReceiver, 50.0, 1000.0));
+        assertFalse(account.transfer(closedReceiver, 50.0));
         assertEquals(500.0, account.getBalance(), 0.01);
         assertEquals(100.0, closedReceiver.getBalance(), 0.01);
     }
 
     @Test
-    void ignoreInvalidUnverifiedTriggers() {
-        account.updateStatus("Violation");
-        account.updateStatus("Appeal");
-        account.updateStatus("Unknown");
+    void illegalEventsFromUnverifiedAreRejected() {
+        // test Unverified rejects Violation, AdminClose and Appeal
+        assertFalse(account.violation());
+        assertFalse(account.adminClose());
+        assertFalse(account.appeal());
         assertEquals("Unverified", account.getStatus());
     }
 
     @Test
-    void ignoreInvalidVerifiedTriggers() {
-        account.updateStatus("Verify");
-        account.updateStatus("Verify");
-        account.updateStatus("Appeal");
-        account.updateStatus("Unknown");
+    void illegalEventsFromVerifiedAreRejected() {
+        // test Verified rejects AdminVerify, AdminReject and Appeal
+        account.adminVerify();
+        assertFalse(account.adminVerify());
+        assertFalse(account.adminReject());
+        assertFalse(account.appeal());
         assertEquals("Verified", account.getStatus());
     }
 
     @Test
-    void ignoreInvalidSuspendedTriggers() {
-        account.updateStatus("Verify");
-        account.updateStatus("Violation");
-        account.updateStatus("Verify");
-        account.updateStatus("Violation");
-        account.updateStatus("Unknown");
+    void illegalEventsFromSuspendedAreRejected() {
+        // test  Suspended rejects AdminVerify, AdminReject and Violation
+        account.adminVerify();
+        account.violation();
+        assertFalse(account.adminVerify());
+        assertFalse(account.adminReject());
+        assertFalse(account.violation());
         assertEquals("Suspended", account.getStatus());
     }
 
     @Test
-    void unverifiedTransactionsMatchSource() {
-        Account receiver = new Account("V-003", 100.0, "Verified");
+    void unverifiedBlocksDepositWithdrawAndTransfer() {
+        Account receiver = new Account(100.0, "Verified");
 
-        assertTrue(account.deposit(50.0));
-        assertTrue(account.withdraw(20.0));
-        assertTrue(account.transfer(receiver, 30.0, 1000.0));
-        assertEquals(500.0, account.getBalance(), 0.01);
-        assertEquals(130.0, receiver.getBalance(), 0.01);
-    }
-
-    @Test
-    void suspendedTransactionRules() {
-        account.updateStatus("Verify");
-        account.updateStatus("Violation");
-        Account receiver = new Account("V-004", 100.0, "Verified");
-
-        assertTrue(account.deposit(50.0));
+        assertFalse(account.deposit(50.0));
         assertFalse(account.withdraw(50.0));
-        assertFalse(account.transfer(receiver, 50.0, 1000.0));
-        assertEquals(550.0, account.getBalance(), 0.01);
+        assertFalse(account.transfer(receiver, 50.0));
+        assertEquals(500.0, account.getBalance(), 0.01);
         assertEquals(100.0, receiver.getBalance(), 0.01);
+        assertEquals("Unverified", account.getStatus());
     }
 
     @Test
-    void verifiedTransactionsSucceed() {
-        account.updateStatus("Verify");
-        Account receiver = new Account("V-005", 100.0, "Verified");
+    void suspendedBlocksDepositWithdrawAndTransfer() {
+        account.adminVerify();
+        account.violation();
+        Account receiver = new Account(100.0, "Verified");
+
+        assertFalse(account.deposit(50.0));
+        assertFalse(account.withdraw(50.0));
+        assertFalse(account.transfer(receiver, 50.0));
+        assertEquals(500.0, account.getBalance(), 0.01);
+        assertEquals(100.0, receiver.getBalance(), 0.01);
+        assertEquals("Suspended", account.getStatus());
+    }
+
+    @Test
+    void verifiedAllowsDepositWithdrawAndTransfer() {
+        account.adminVerify();
+        Account receiver = new Account(100.0, "Verified");
 
         assertTrue(account.deposit(100.0));
         assertTrue(account.withdraw(50.0));
-        assertTrue(account.transfer(receiver, 25.0, 1000.0));
+        assertTrue(account.transfer(receiver, 25.0));
         assertEquals(525.0, account.getBalance(), 0.01);
         assertEquals(125.0, receiver.getBalance(), 0.01);
     }
 
     @Test
-    void rejectInvalidVerifiedWithdrawals() {
-        account.updateStatus("Verify");
+    void verifiedWithdrawRejectsZeroAndNegativeAmounts() {
+        account.adminVerify();
 
         assertFalse(account.withdraw(0.0));
         assertFalse(account.withdraw(-1.0));
