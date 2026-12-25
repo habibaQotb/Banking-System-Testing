@@ -10,24 +10,21 @@ public class Account {
     }
 
     public boolean deposit(double amount) {
-        if (status.equals("Closed") || amount <= 0) return false;
+        // Suspended is view-only; transactions are allowed only when Verified.
+        if (!"Verified".equals(status) || amount <= 0) return false;
         balance += amount;
         return true;
     }
 
     public boolean withdraw(double amount) {
-        if (status.equals("Closed") || status.equals("Suspended")) return false;
-        if (amount > balance) return false;
+        // Withdrawals are available only while the account is Verified.
+        if (!"Verified".equals(status) || amount <= 0 || amount > balance) return false;
         balance -= amount;
         return true;
     }
 
     public double getBalance() {
         return balance;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
     }
 
     // Added: transfer funds when the sender is Verified and the receiver is not Closed

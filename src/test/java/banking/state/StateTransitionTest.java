@@ -142,4 +142,51 @@ class AccountStateTest {
         assertFalse(account.violation());
         assertEquals("Suspended", account.getStatus());
     }
+
+    @Test
+    void unverifiedBlocksDepositWithdrawAndTransfer() {
+        Account receiver = new Account(100.0, "Verified");
+
+        assertFalse(account.deposit(50.0));
+        assertFalse(account.withdraw(50.0));
+        assertFalse(account.transfer(receiver, 50.0));
+        assertEquals(500.0, account.getBalance(), 0.01);
+        assertEquals(100.0, receiver.getBalance(), 0.01);
+        assertEquals("Unverified", account.getStatus());
+    }
+
+    @Test
+    void suspendedBlocksDepositWithdrawAndTransfer() {
+        account.adminVerify();
+        account.violation();
+        Account receiver = new Account(100.0, "Verified");
+
+        assertFalse(account.deposit(50.0));
+        assertFalse(account.withdraw(50.0));
+        assertFalse(account.transfer(receiver, 50.0));
+        assertEquals(500.0, account.getBalance(), 0.01);
+        assertEquals(100.0, receiver.getBalance(), 0.01);
+        assertEquals("Suspended", account.getStatus());
+    }
+
+    @Test
+    void verifiedAllowsDepositWithdrawAndTransfer() {
+        account.adminVerify();
+        Account receiver = new Account(100.0, "Verified");
+
+        assertTrue(account.deposit(100.0));
+        assertTrue(account.withdraw(50.0));
+        assertTrue(account.transfer(receiver, 25.0));
+        assertEquals(525.0, account.getBalance(), 0.01);
+        assertEquals(125.0, receiver.getBalance(), 0.01);
+    }
+
+    @Test
+    void verifiedWithdrawRejectsZeroAndNegativeAmounts() {
+        account.adminVerify();
+
+        assertFalse(account.withdraw(0.0));
+        assertFalse(account.withdraw(-1.0));
+        assertEquals(500.0, account.getBalance(), 0.01);
+    }
 }
