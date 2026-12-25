@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -15,6 +16,11 @@ public class WhiteBoxTest {
 
     @Nested
     public class TransactionMetrics {
+        @Test
+        void defaultConstructorCompletesNormally() {
+            assertDoesNotThrow(TransactionProcessor::new);
+        }
+
         /*
          * Control flow for non-null status. Each row gives true and false successors.
          * Node   Predicate             True       False
@@ -36,11 +42,9 @@ public class WhiteBoxTest {
             "P1, T-----, Closed,      0.01, 600, false",
             "P2, FT----, Verified,    0.00, 600, false",
             "P3, FFTT--, Suspended, 100.01, 600, false",
-            "P4, FFTFF-, Suspended, 100.00, 600, true",
             "P5, FFF-F-, Verified,  500.01, 600, true",
             "P6, FFF-TT, Verified,  500.01, 599, false",
-            "P7, FFF-TF, Verified,  500.00, 599, true",
-            "P8, FFTFTF, Suspended, 100.00, 599, true"
+            "P7, FFF-TF, Verified,  500.00, 599, true"
         })
         void followsValidationPath(String id, String trace, String status, double amount,
                                    int score, boolean expected) {
@@ -53,7 +57,6 @@ public class WhiteBoxTest {
         @CsvSource({
             "Verified,   -0.01, 601, false",
             "Verified,    0.01, 601, true",
-            "Suspended,  99.99, 599, true",
             "Verified,  100.01, 600, true",
             "Verified,  499.99, 599, true",
             "Verified,  500.01, 601, true"
@@ -63,9 +66,72 @@ public class WhiteBoxTest {
                     amount, 1000, status, score));
         }
 
+        // Section 7 rejects Suspended immediately, even on paths reaching OK.
+        @Tag("known-defect")
+        @ParameterizedTest(name = "{0} [{1}] Suspended, amount {2}, score {3} => false")
+        @CsvSource({
+            "P4, FFTFF-, 100.00, 600",
+            "P8, FFTFTF, 100.00, 599",
+            "Below 100, FFTFTF, 99.99, 599"
+        })
+        void rejectsSuspendedRegardlessOfAmount(String id, String trace, double amount, int score) {
+            assertFalse(TransactionProcessor.validateTransactionMetrics(
+                    amount, 1000, "Suspended", score), id + " " + trace);
+        }
+
+        @Tag("known-defect")
+        @ParameterizedTest
+        @ValueSource(ints = {299, 851})
+        void rejectsOutOfRangeScores(int score) {
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                    () -> TransactionProcessor.validateTransactionMetrics(100, 1000, "Verified", score));
+            assertEquals("Invalid credit score. Score must be between 300 and 850.", error.getMessage());
+        }
+
         @Test
         void metricsAloneDoNotCheckAvailableFunds() {
             assertTrue(TransactionProcessor.validateTransactionMetrics(50, 0, "Verified", 600));
+        }
+    }
+
+    @Nested
+    public class CreditScoreChecks {
+        private final CreditScoreService service = new CreditScoreService();
+
+        // Invalid scores would throw if the status guard did not return first.
+        @ParameterizedTest
+        @CsvSource({"Closed, 299", "Suspended, 851"})
+        void statusPrecedesScoreValidation(String status, int score) {
+            assertFalse(service.isTransactionApproved(score, 500.01, status));
+            assertEquals("", service.getDenialMessage(score, 500.01, status));
+        }
+
+        @ParameterizedTest
+        @ValueSource(ints = {299, 851})
+        void eitherRangeViolationThrows(int score) {
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                    () -> service.isTransactionApproved(score, 500, "Verified"));
+            assertEquals("Invalid credit score. Score must be between 300 and 850.", error.getMessage());
+        }
+
+        // Exercise both sides of the high-value guard and the final amount > 0 check.
+        @ParameterizedTest
+        @CsvSource({
+            "300,   0.00, false",
+            "599, 500.00, true",
+            "600, 500.01, true",
+            "850, 500.01, true"
+        })
+        void scoreAllowsRequestUnlessAmountIsNonpositive(int score, double amount, boolean approved) {
+            assertEquals(approved, service.isTransactionApproved(score, amount, "Verified"));
+            assertEquals("", service.getDenialMessage(score, amount, "Verified"));
+        }
+
+        @Test
+        void lowScoreOnHighValueRequestExplainsRejection() {
+            assertFalse(service.isTransactionApproved(599, 500.01, "Verified"));
+            assertEquals("Transaction denied: Credit score below 600 threshold for high-value requests.",
+                    service.getDenialMessage(599, 500.01, "Verified"));
         }
     }
 
@@ -250,14 +316,19 @@ public class WhiteBoxTest {
             assertEquals(1025, target.getBalance());
         }
 
+        @Tag("known-defect")
         @ParameterizedTest
-        @ValueSource(doubles = {0, 1000.01})
-        void controllerReportsRejectedTransfer(double amount) {
-            // Characterize the controller's actual limit formatting.
-            assertEquals("Transfer failed: Check status, balance, or transfer limit ($1000.0)",
-                    controller.handleTransfer("A", "B", amount));
-            assertEquals(1500, source.getBalance());
-            assertEquals(25, target.getBalance());
+        @CsvSource({"1500, -0.01", "1500, 0", "1500, 1000.01", "300, 300.01"})
+        void controllerReportsRejectedTransfer(double opening, double amount) {
+            Account sender = new Account("C", opening, "Verified");
+            service.addAccount(sender);
+
+            String message = controller.handleTransfer("C", "B", amount);
+            assertAll(
+                    () -> assertEquals("Transfer failed: Check status, balance, or transfer limit ($1,000.00)",
+                            message),
+                    () -> assertEquals(opening, sender.getBalance()),
+                    () -> assertEquals(25, target.getBalance()));
         }
     }
 }

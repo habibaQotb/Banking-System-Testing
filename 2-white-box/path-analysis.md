@@ -27,18 +27,18 @@ A graph that treats each entire `if` as one node gives five independent paths. T
 
 ## Test cases and independent edges
 
-The lecture's input, state and expected output appear below. Each invocation uses a balance of 1,000. The static method reads no shared state. The last column identifies one edge introduced by each basis path in order. Every route ends at EXIT.
+Expected results follow sections 2, 4 and 7. Routes show the supplied implementation. P4 and P8 reach OK and return true even though section 7 requires immediate rejection for Suspended accounts. Each invocation uses a balance of 1,000. The static method reads no shared state. The last column identifies one edge introduced by each basis path in order. Every route ends at EXIT.
 
 | ID | Status | Amount | Score | Expected | Route | New edge |
 |---|---|---:|---:|---|---|---|
 | P1 | Closed | 0.01 | 600 | false | A → R1 | A → R1 |
 | P2 | Verified | 0.00 | 600 | false | A → B → R2 | B → R2 |
 | P3 | Suspended | 100.01 | 600 | false | A → B → C → D → R3 | D → R3 |
-| P4 | Suspended | 100.00 | 600 | true | A → B → C → D → E → OK | D → E |
+| P4 | Suspended | 100.00 | 600 | false | A → B → C → D → E → OK | D → E |
 | P5 | Verified | 500.01 | 600 | true | A → B → C → E → OK | C → E |
 | P6 | Verified | 500.01 | 599 | false | A → B → C → E → F → R4 | F → R4 |
 | P7 | Verified | 500.00 | 599 | true | A → B → C → E → F → OK | F → OK |
-| P8 | Suspended | 100.00 | 599 | true | A → B → C → D → E → F → OK | None |
+| P8 | Suspended | 100.00 | 599 | false | A → B → C → D → E → F → OK | None |
 
 ## Why there are eight feasible paths
 

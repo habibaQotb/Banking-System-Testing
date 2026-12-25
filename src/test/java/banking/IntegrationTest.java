@@ -2,12 +2,16 @@ package banking;
 
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 class IntegrationTest {
+    // The controller supplies the wording. Section 2 specifies only the notification behavior.
     private static final String SUCCESS = "Withdrawal successful";
     private static final String FAILURE = "Withdrawal failed: Insufficient funds, suspended/closed account, or invalid amount";
 
@@ -46,5 +50,28 @@ class IntegrationTest {
         assertEquals(approved ? SUCCESS : FAILURE, controller.handleWithdrawal("A2", 40.0));
         assertEquals(expected, target.getBalance());
         assertEquals(200.0, other.getBalance());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"Suspended", "Closed"})
+    void blocksRestrictedWithdrawals(String status) {
+        checkBlockedWithdrawal(status);
+    }
+
+    @Tag("known-defect")
+    @Test
+    void blocksUnverifiedWithdrawal() {
+        checkBlockedWithdrawal("Unverified");
+    }
+
+    private void checkBlockedWithdrawal(String status) {
+        Account target = new Account("A2", 100.0, status);
+        service.addAccount(target);
+
+        String message = controller.handleWithdrawal("A2", 40.0);
+        assertAll(
+                () -> assertEquals(FAILURE, message),
+                () -> assertEquals(100.0, target.getBalance()),
+                () -> assertEquals(status, target.getStatus()));
     }
 }
