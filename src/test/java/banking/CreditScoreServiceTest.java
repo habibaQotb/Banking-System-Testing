@@ -10,13 +10,11 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 /**
- * Tests for the Client Credit Score Check (section 7 of the project description).
+ * Tests for the Client Credit Score Check.
  * Written BEFORE the implementation (TDD). Each test covers one rule.
- * Each CSV row is one test case.
  */
 class CreditScoreServiceTest {
 
-    // Written out in full so a typo in the service's messages makes a test fail.
     private static final String INVALID_SCORE_MESSAGE =
             "Invalid credit score. Score must be between 300 and 850.";
     private static final String DENIAL_MESSAGE =
@@ -36,9 +34,9 @@ class CreditScoreServiceTest {
         // score, amount, status
         "700, 100, Closed",
         "700, 100, Suspended",
-        "700, 100, Unverified",   // assumption: not listed in section 7
+        "700, 100, Unverified",   // assumption (a new account that has not been verified yet)
         "299, 100, Closed",       // status is checked before the score range
-        "851, 100, Suspended"
+        "851, 100, Suspended"     // status is checked before the score range
     })
     void rejectsAccountsThatAreNotVerified(int score, double amount, String status) {
         assertFalse(service.isTransactionApproved(score, amount, status));
@@ -49,12 +47,12 @@ class CreditScoreServiceTest {
     @ParameterizedTest(name = "score {0}, amount {1} -> exception")
     @CsvSource({
         // score, amount
-        "299, 100",
-        "851, 100",
-        "299, 500.01",
-        "851, 500.01",
-        "0, 100",
-        "-100, 100"
+        "299, 100", // below minimum, low-medium amount
+        "851, 100", // above maximum, low-medium amount
+        "299, 500.01", // below minimum, high amount
+        "851, 500.01", // above maximum, high amount
+        "0, 100", // way far from valid range, low-medium amount
+        "-100, 100" // invalid negative score, low-medium amount
     })
     void throwsForScoreOutsideValidRange(int score, double amount) {
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
@@ -67,10 +65,10 @@ class CreditScoreServiceTest {
     @ParameterizedTest(name = "score {0}, amount {1} -> approved")
     @CsvSource({
         // score, amount
-        "300, 0.01",
-        "300, 499.99",
-        "300, 500",
-        "599, 500",
+        "300, 0.01", // minimum valid score, low-medium amount
+        "300, 499.99", // minimum valid score, just below high-value threshold
+        "300, 500", // minimum valid score, at high-value threshold
+        "599, 500", // 
         "850, 500"
     })
     void approvesLowToMediumAmountForAnyValidScore(int score, double amount) {
@@ -87,8 +85,8 @@ class CreditScoreServiceTest {
         "600, 500.01, true",
         "601, 500.01, true",
         "850, 500.01, true",
-        "599, 1000,   false",
-        "600, 1000,   true"
+        "599, 1000,   false", // invalid score, high amount
+        "600, 1000,   true" // valid score, high amount
     })
     void highValueAmountDependsOnScoreThreshold(int score, double amount, boolean approved) {
         assertEquals(approved, service.isTransactionApproved(score, amount, "Verified"));

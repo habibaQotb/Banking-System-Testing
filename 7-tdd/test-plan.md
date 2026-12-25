@@ -1,11 +1,7 @@
 # TDD Test Plan: Client Credit Score Check
 
 ## Objective
-Add a check that approves or rejects a transaction based on the client's credit score, the amount and the account status, following section 7 of the project description.
-
-## Scope
-- In scope: `CreditScoreService.isTransactionApproved` and `CreditScoreService.getDenialMessage`.
-- Out of scope: getting scores from a credit bureau, the UI, calling the check from `ClientController`, and the $1,000 transfer limit, which `ClientController` enforces.
+Add a check that approves or rejects a transaction based on the client's credit score, the amount and the account status.
 
 ## Approach
 - JUnit 5 unit tests in `src/test/java/banking/CreditScoreServiceTest.java`.
