@@ -98,7 +98,7 @@ public class CreditScoreService {
             return false;
         }
         // Rule 4: approve only if the amount is more than 0
-        return amount > 0;
+        return amount > 0; // in java 0 or less is false, more than 0 is true
     }
 
     /**
