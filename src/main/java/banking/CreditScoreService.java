@@ -72,8 +72,8 @@ public class CreditScoreService {
     private static final int MAX_SCORE = 850;
 
     // An amount above $500 is "high-value" and needs a score of at least 600
-    private static final double HIGH_VALUE_THRESHOLD = 500.0;
-    private static final int HIGH_VALUE_MIN_SCORE = 600;
+    private static final double HIGH_VALUE_THRESHOLD = 500.0; // Low-to-Medium Value Transactions (<= $500.00)
+    private static final int HIGH_VALUE_MIN_SCORE = 600; // If creditScore < 600, transaction is rejected when amount > 500
 
     // Exact texts from the project description
     private static final String INVALID_SCORE_MESSAGE =
